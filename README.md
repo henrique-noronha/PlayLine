@@ -1,197 +1,239 @@
-# PlayLine
+<div align="center">
 
-> Sistema de automação de playout televisivo gratuito para emissoras de TV.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-playline.png">
+  <img src="docs/logo-playline-light.png" alt="PlayLine" width="320">
+</picture>
 
-**PlayLine** é um sistema de automação de playout televisivo que organiza, reproduz e gerencia a programação da sua emissora de forma **contínua e automatizada**. Desenvolvido para emissoras que não podem arcar com soluções comerciais de alto custo e não dispõem de equipe técnica dedicada, sem abrir mão das funcionalidades essenciais.
+### Free and open-source TV playout automation
 
-🌐 **[playlinetv.com.br](https://playlinetv.com.br/)**
+Schedules, plays and manages a broadcast station's programming continuously and automatically.
 
-> **English:** PlayLine is a free, open-source TV playout automation system for small broadcasters. The interface is available in English, Portuguese and Spanish. Download the latest version from [playlinetv.com.br](https://playlinetv.com.br/#download), extract it and follow the setup wizard on first launch (language, username and password, library folder).
+[![Release](https://img.shields.io/github/v/release/henrique-noronha/PlayLine?color=08c973)](https://github.com/henrique-noronha/PlayLine/releases/latest)
+[![Tests](https://github.com/henrique-noronha/PlayLine/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/henrique-noronha/PlayLine/actions/workflows/tests.yml)
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)](#getting-started)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776ab)](#development)
 
-![Interface do PlayLine](docs/InterfacePlayLine.png)
+**[Website](https://playlinetv.com.br/)** · **[Live demo](https://playlinetv.com.br/demo/)** · **[Download](https://playlinetv.com.br/#download)** · **[Português](README.pt-BR.md)**
 
----
+</div>
 
-## Primeiros passos
+![PlayLine interface: control panel, playlist with calculated start times, and media library](docs/InterfacePlayLine.png)
 
-1. Baixe o `.zip` da versão mais recente em [playlinetv.com.br](https://playlinetv.com.br/#download) e extraia em qualquer pasta (a instalação é portátil: banco, configurações e biblioteca ficam ao lado do `PlayLine.exe`).
-2. Copie seus vídeos para a pasta `Biblioteca`, ou escolha outra pasta no assistente da primeira execução (e, a qualquer momento, em **Configurações > Biblioteca**).
-3. Preferencialmente antes de iniciar o software, conecte o segundo monitor (ou a placa de saída) ao computador: o sinal de saída vai para ele automaticamente.
-4. Abra `PlayLine.exe`. Na primeira execução, um assistente pede o idioma (português, inglês ou espanhol), o usuário e a senha de acesso e a pasta da biblioteca. Ao concluir, o painel abre já logado.
+## Why PlayLine
 
+Small public, community and legislative TV stations must stay on air around the clock, yet rarely can afford a commercial playout system or a dedicated engineering team. PlayLine fills that gap:
 
-Requisitos: Windows 10/11 x64, [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) e [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (ambos gratuitos, normalmente já presentes).
+- **Free and open source.** No license fees, no subscription, auditable by anyone.
+- **Built for operators.** Journalists and staff run the station from the interface: Play, Pause, Next and a playlist showing each item's scheduled start time. No command line involved.
+- **The signal does not depend on the UI.** The video engine, the server and the interface run as separate processes. If the interface closes or the server restarts, the video stays on air.
 
----
+PlayLine is in daily production use at a legislative TV station in Brazil.
 
-## Funcionalidades
+## Highlights
 
-### Biblioteca de Vídeos
-- Geração automática de miniaturas
-- Miniaturas e durações carregadas em fila e guardadas em cache, com indicador de progresso: a biblioteca fica leve mesmo em máquinas modestas
-- Busca por nome em tempo real
-- Suporta MP4, MKV, MXF, MTS, AVI, MOV e mais
-- Organização por subpastas (Comerciais, Programas, Vinhetas…)
+| Area | What it does |
+|---|---|
+| **Playlist** | Drag-and-drop scheduling, per-clip in and out points, live start-time calculation, saved playlists and loop mode |
+| **Transitions** | CUT or FTB (fade to black), global or per clip, with the next item preloaded for gapless switching |
+| **Live sources** | YouTube videos and live streams without downloading, capture cards and HDMI cameras, with automatic reconnection |
+| **Graphics** | Up to 2 logos per clip that show and hide automatically, plus a clock, temperature and city overlay |
+| **Monitoring** | Real-time program preview, audio meter in dBFS and a volume fader calibrated in dB |
+| **Unattended operation** | Resumes after a power outage, reopens the clip if the engine crashes, stalled-clip watchdog, starts with Windows |
+| **Remote access** | Operate from any machine on the network through a browser or PlayLine-Client, and upload media with PlayIngest |
+| **As-run log** | Every playback recorded, with a most-played ranking and total hours on air |
 
-### Roteiro de Programação
-- Monte a grade arrastando vídeos da biblioteca, com rolagem automática ao levar o clipe perto do topo ou do fim da lista
-- Reordene, remova e controle cada item com precisão
-- Defina **ponto de entrada e saída** de cada clipe sem precisar editar o arquivo original
-- Cálculo em tempo real de horário de início, tempo restante e previsão do próximo clipe
-- **Transições** CUT (corte seco) ou FTB (fade to black), globais pelo botão no cabeçalho do roteiro ou por clipe no menu ⚙, com duração configurável
-- Próximo clipe pré-carregado na fila do MPV: a troca acontece sem tela preta
-- **Roteiros salvos**: salve, carregue e duplique grades; modo **repetir** para roteiros em loop
-- Recuperação automática de clipes com erro ou travados: avança sem intervenção do operador
+The interface is available in English, Portuguese and Spanish.
+
+<details>
+<summary><b>Full feature list</b></summary>
+
+### Media library
+- Automatic thumbnail generation
+- Thumbnails and durations are loaded in a queue and cached, with a progress indicator, so the library stays responsive on modest hardware
+- Real-time search by name
+- Supports MP4, MKV, MXF, MTS, AVI, MOV and more
+- Organized by subfolders (Commercials, Programs, Bumpers…)
+
+### Playlist
+- Build the schedule by dragging clips from the library, with auto-scroll near the top or bottom of the list
+- Reorder, remove and control each item precisely
+- **In and out points** per clip without editing the source file
+- Live calculation of start time, time remaining and the next clip's expected start
+- **Transitions:** CUT or FTB (fade to black), set globally from the playlist header or per clip from the ⚙ menu, with adjustable duration
+- The next clip is preloaded in MPV's queue, so switching never shows a black frame
+- **Saved playlists:** save, load and duplicate schedules, with **loop** mode for repeating playlists
+- Automatic recovery from failed or stalled clips: playback advances with no operator action
 
 ### YouTube
-- Insira vídeos ou transmissões ao vivo do YouTube diretamente no roteiro
-- Resolução automática da URL de stream via yt-dlp — sem download, reprodução direta
-- Suporte a streams HLS (ao vivo) com reconexão automática em caso de falha
-- URL pré-resolvida e stream pré-carregado enquanto o clipe anterior toca: entrada na live sem espera
+- Add YouTube videos or live streams directly to the playlist
+- Stream URL resolved automatically with yt-dlp: no download, direct playback
+- HLS live streams supported, with automatic reconnection on failure
+- The URL is resolved and the stream preloaded while the previous clip plays, so the live stream starts with no wait
 
-### Entrada de Vídeo
-- Captura ao vivo de qualquer dispositivo conectado — webcam, placa de captura, câmera HDMI
-- Detecção automática dos dispositivos disponíveis via DirectShow (Windows)
-- O dispositivo é tratado como item ao vivo no roteiro, com reconexão automática em caso de falha de sinal
-- Quadrante de preview ao lado do roteiro para monitorar a câmera ou a live do YouTube antes de entrar no ar
+### Video input
+- Live capture from any connected device: webcam, capture card, HDMI camera
+- Automatic device detection through DirectShow
+- The device becomes a live item in the playlist, reconnecting automatically if the signal drops
+- Preview panel next to the playlist to check the camera or YouTube stream before going on air
 
-### Sobreposição de Logos
-- Até 2 logotipos simultâneos com tamanho padrão do arquivo original.
-- Cada clipe do roteiro pode ter configuração independente de overlay
-- Logo ativa e desativa automaticamente conforme o clipe — sem intervenção manual
+### Logo overlays
+- Up to 2 logos at once, at the image file's native size
+- Independent overlay settings for each playlist item
+- Logos turn on and off automatically with each clip, with no manual action
 
-### Hora e Temperatura
-- Bloco de hora, temperatura e cidade sobrepostos ao vídeo em tempo real
-- **Lista de cidades montada pelo operador** em Configurações: busque qualquer cidade do país pelo nome e mantenha até 30 na lista
-- Cada cidade guarda suas coordenadas, o que evita a temperatura de uma cidade homônima de outro estado
-- Temperatura manual quando a emissora tem serviço meteorológico próprio
-- Integração com OpenWeatherMap API, com fallback automático para wttr.in
+### Clock and weather
+- Time, temperature and city overlaid on the video in real time
+- **Operator-defined city list** in Settings: search any Brazilian city by name and keep up to 30
+- Each city stores its coordinates, so homonymous cities in other states never get mixed up
+- Manual temperature for stations with their own weather service
+- OpenWeatherMap API integration, with automatic fallback to wttr.in
 
-### Histórico e Estatísticas
-- Registro automático de cada exibição com data, hora e duração
-- Aba **Registro**: listagem cronológica filtrável por data
-- Aba **Estatísticas**: clipes mais exibidos (ranking completo), total de horas transmitidas e histórico de exibição por dia.
+### Playout log and statistics
+- Every playback is logged automatically with date, time and duration
+- **Log** tab: chronological list filterable by date
+- **Statistics** tab: full most-played ranking, total hours on air and daily playback history
 
-### Preview em Tempo Real
-- Monitore o que está sendo exibido diretamente na interface
-- VU meter de áudio em dBFS com peak hold e indicador de clip
-- Fader de volume calibrado em dB (−20 dB a +6 dB)
+### Real-time preview
+- Monitor the program output directly in the interface
+- Audio meter in dBFS with peak hold and clip indicator
+- Volume fader calibrated in dB (−20 dB to +6 dB)
 
-### Acesso Remoto
-- Opere de qualquer máquina da rede via navegador (`http://<IP>:18000`)
-- Ou use o **PlayLine-Client.exe**, aplicativo leve sem necessidade de instalar o servidor
-- Fora da rede da emissora, use uma VPN (Tailscale, WireGuard etc.): o servidor nunca precisa ser exposto à Internet
+### Remote access
+- Operate from any machine on the network through a browser (`http://<IP>:18000`)
+- Or use **PlayLine-Client.exe**, a lightweight app that does not require the server
+- Outside the station network, use a VPN (Tailscale, WireGuard, etc.): the server never needs to be exposed to the internet
 
 ### PlayIngest
-- Aplicativo separado (`PlayIngest.exe`) para enviar vídeos à biblioteca a partir de qualquer máquina da rede
-- Informe o IP do servidor, faça login com as mesmas credenciais e arraste os arquivos; escolha a subpasta de destino
-- Verifica espaço em disco e permissões antes de gravar
+- Separate app (`PlayIngest.exe`) to upload media to the library from any machine on the network
+- Enter the server IP, sign in with the same credentials, drag the files and pick the destination subfolder
+- Checks free disk space and write permissions before saving
 
-### Idiomas
-- Interface em português, inglês e espanhol, escolhida na primeira execução e alterável em **Configurações > Idioma**
-- Terminologia em inglês no padrão internacional de automação de playout (Playlist, On Air, Playout Log)
-- O idioma escolhido vale também como padrão para outros navegadores da rede e para a tela de login
+### Languages
+- English, Portuguese and Spanish, chosen on first launch and changeable in **Settings > Language**
+- English terminology follows the international playout automation standard (Playlist, On Air, Playout Log)
+- The chosen language is also the default for other browsers on the network and for the login page
 
-### Configurações e Segurança
-- **Assistente de configuração inicial**: idioma, usuário e senha e pasta da biblioteca na primeira execução; por segurança, só pode ser concluído no próprio computador do PlayLine
-- Acesso protegido por usuário e senha (padrão de fábrica `playline`/`playline`, que o assistente propõe trocar), exigidos também nas conexões WebSocket e nos aplicativos auxiliares
-- Troca de usuário e senha pela própria interface, mediante confirmação das credenciais atuais; a senha é guardada apenas como hash (PBKDF2-SHA256 com salt)
-- Pasta da biblioteca configurável: qualquer pasta do computador, inclusive HD externo, com seletor nativo do Windows
-- Lista de cidades do overlay de hora e temperatura, com busca por nome e limite de 30
-- Duração do fade to black entre clipes
-- Idioma da interface
-- Sessões de 8 horas; trocar a senha derruba as demais sessões abertas
+### Settings and security
+- **First-run setup wizard:** language, username and password, and library folder. For safety, it can only be completed on the PlayLine machine itself
+- Username and password protection (factory default `playline`/`playline`, which the wizard offers to change), also required for WebSocket connections and the companion apps
+- Change credentials from the interface after confirming the current ones; the password is stored only as a salted hash (PBKDF2-SHA256)
+- Configurable library folder: any folder on the computer, including external drives, with the native Windows folder picker
+- Fade-to-black duration between clips
+- 8-hour sessions; changing the password signs out every other session
 
-### Transmissão sem operador
-- Retomada automática do ponto em que parou após queda de energia ou reinício inesperado (checkpoint contínuo)
-- Reabertura automática do item atual se o MPV encerrar no meio da reprodução
-- Watchdog de clipe travado e de live sem sinal, com avanço ou reconexão sem intervenção
-- Supervisor do servidor na janela nativa
-- `install_autostart.bat`, na pasta do PlayLine: executado uma vez como administrador, faz o PlayLine iniciar junto com o Windows
+### Unattended operation
+- Resumes from where it stopped after a power outage or unexpected restart (continuous checkpoint)
+- Reopens the current item automatically if MPV exits mid-playback
+- Watchdog for stalled clips and dead live streams, advancing or reconnecting with no operator action
+- Server supervisor in the native window
+- `install_autostart.bat` in the PlayLine folder: run once as administrator to start PlayLine with Windows
 
----
+</details>
 
-## Arquitetura
+## Getting started
 
-PlayLine adota uma **arquitetura orientada a eventos** com três processos isolados, uma falha na interface não interrompe o sinal ao ar.
+1. Download the latest `.zip` from [playlinetv.com.br](https://playlinetv.com.br/#download) and extract it to any folder. PlayLine is portable: the database, settings and library live next to `PlayLine.exe`.
+2. Copy your videos to the `Biblioteca` folder, or choose another folder in the first-run wizard (you can change it later in **Settings > Library**).
+3. Ideally before launching, connect the second monitor or output card: the program output goes there automatically.
+4. Run `PlayLine.exe`. On first launch, a wizard asks for the language, a username and password, and the library folder. When it finishes, the control panel opens already signed in.
 
-![Arquitetura do PlayLine](docs/arquitetura.png)
+**Requirements:** Windows 10 or 11 (64-bit), the [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) and the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Both are free and usually already installed.
 
-**Modos de acesso à interface:**
-- **PlayLine.exe** — abre a interface automaticamente via pywebview (janela nativa, sem precisar abrir o navegador)
-- **Navegador** — acesse `http://<IP>:18000` de qualquer dispositivo na mesma rede
-- **PlayLine-Client.exe** — aplicativo leve para máquinas remotas; conecta ao servidor pelo IP
+Want to try it first? The [live demo](https://playlinetv.com.br/demo/) runs the real interface in your browser with sample videos.
 
-**Fluxo típico:**
-1. Operador clica "Próximo" no painel
-2. Frontend envia ação via WebSocket
-3. Playlist Engine avança o índice e instrui o Daemon via TCP
-4. O próximo clipe já está pré-carregado na fila do MPV: ao terminar, a troca é imediata (CUT) ou com fade para o preto (FTB)
-5. Interface recebe `now_playing` e atualiza em tempo real
+## Architecture
 
-**Tolerância a falhas:** clipe corrompido ou inacessível → MPV sinaliza erro → sistema pula para o próximo item sem interromper a transmissão. Se o servidor cair, o daemon segue tocando e é reconectado; se o MPV cair, o item atual é reaberto; se a máquina reiniciar, o playout retoma do checkpoint.
+PlayLine uses an event-driven architecture with three isolated processes, so a failure in the interface or the server never takes the signal off air.
 
-**PlayIngest** é um quarto processo, independente e opcional: roda em qualquer máquina da rede e conversa com o servidor apenas pela API HTTP autenticada.
+```mermaid
+flowchart LR
+    UI["Interface<br/>HTML · CSS · JS"] <-- "WebSocket + HTTP REST" --> SRV["Server<br/>FastAPI · SQLite"]
+    SRV <-- "TCP 127.0.0.1:6600<br/>JSON" --> DMN["MPV Daemon<br/>video engine"]
+    DMN -- "video output" --> TX(["Broadcast"])
+    ING["PlayIngest<br/>optional"] -. "authenticated HTTP" .-> SRV
+```
 
----
-
-## Stack tecnológico
-
-| Camada | Tecnologia |
+| Process | Role |
 |---|---|
-| Motor de vídeo | MPV + python-mpv |
+| **MPV Daemon** | Owns the video player. A separate process that survives server crashes and restarts |
+| **Server** | Playlist engine, authentication, playout log and API. Talks to the daemon over local TCP and to the interface over WebSocket |
+| **Interface** | The operator's control panel, opened in a native window (`PlayLine.exe`), a browser (`http://<IP>:18000`) or `PlayLine-Client.exe` |
+| **PlayIngest** | An optional, independent fourth process that uploads media through the authenticated API |
+
+**Typical flow:** the operator clicks Next, the interface sends the command over WebSocket, and the playlist engine advances and instructs the daemon over TCP. Since the next clip is already preloaded in MPV, the switch is immediate (CUT) or goes through black (FTB), and every connected interface receives the new state in real time.
+
+**Fault tolerance:**
+
+| Failure | Response |
+|---|---|
+| Corrupt or missing clip | MPV reports an error and playback skips to the next item |
+| Server crash | The daemon keeps playing; the server is relaunched and reconnects |
+| MPV exits mid-clip | The current item is reopened automatically |
+| Live stream or capture loses signal | Automatic reconnection |
+| Power outage | On restart, playout resumes from the checkpoint |
+
+## Development
+
+Prerequisites: Windows, Python 3.13 and `libmpv-2.dll` placed in `backend/`. `ffmpeg.exe` in `backend/` is optional (used for thumbnails, durations and capture). Neither binary is tracked in the repository.
+
+```bash
+git clone https://github.com/henrique-noronha/PlayLine.git
+cd PlayLine
+pip install -r requirements.txt
+
+cd backend
+python main.py                              # server + native window (port 18000)
+python main.py --server-only --port 18000   # server only; open http://localhost:18000
+pytest                                      # run the test suite
+```
+
+The interface (`frontend/`) is plain HTML, CSS and JavaScript served as static files: there is no build step and no Node.js. To build the distributable executables (daemon, server, client and PlayIngest), run `build.bat` from the repository root; the output goes to `backend/dist/PlayLine/`.
+
+| Layer | Technology |
+|---|---|
+| Video engine | MPV + python-mpv |
 | Backend | Python 3.13 + FastAPI |
-| Persistência | SQLite (WAL mode): roteiro, checkpoint, histórico e roteiros salvos; `config.json`: credenciais, biblioteca, transições, cidades e idioma |
-| YouTube | yt-dlp: resolução de stream sem download |
-| Interface nativa | pywebview (WebView2) |
-| Comunicação em tempo real | WebSocket (RFC 6455), autenticado por sessão |
-| Renderização de overlays | Pillow → BGRA → MPV overlay-add; transições FTB via osd-overlay (ASS) |
-| Autenticação | Sessão por cookie HttpOnly; senha com PBKDF2-HMAC-SHA256 |
-| Temperatura | OpenWeatherMap API / wttr.in (fallback) |
-| Interface | HTML + CSS + JavaScript — sem framework de build |
-| Distribuição | PyInstaller — sem instalação de Python |
-| Plataforma | Windows 10 / 11 |
+| Persistence | SQLite in WAL mode (playlist, checkpoint, playout log, saved playlists) and `config.json` (credentials, library, transitions, cities, language) |
+| Real time | WebSocket, session-authenticated |
+| YouTube | yt-dlp, stream resolution without downloading |
+| Overlays | Pillow → BGRA → MPV `overlay-add`; FTB through `osd-overlay` (ASS) |
+| Authentication | HttpOnly session cookie; passwords hashed with PBKDF2-HMAC-SHA256 |
+| Native window | pywebview (WebView2) |
+| Distribution | PyInstaller, no Python installation required |
 
----
+## Academic context
 
-## Contexto acadêmico
+PlayLine was developed as an undergraduate thesis (TCC) in **Computer Science** at the **Federal University of Tocantins (UFT)**, Palmas campus, Brazil, in 2026.
 
-PlayLine é desenvolvido como Trabalho de Conclusão de Curso (TCC) do curso de **Ciência da Computação** da **Universidade Federal do Tocantins (UFT)**.
+- **Author:** Henrique Noronha Fernandes
+- **Advisor:** Prof. Dr. Edeilson Milhomem
 
-- **Autor:** Henrique Noronha Fernandes
-- **Orientador:** Prof. Dr. Edeilson Milhomem
-- **Instituição:** Universidade Federal do Tocantins — Campus Palmas
-- **Ano:** 2026
+Its goal is to make broadcast infrastructure accessible to small TV stations, in regions where free-to-air television is still the main source of information for a large part of the population.
 
-A motivação central é a democratização da infraestrutura de *broadcasting* para emissoras de pequeno porte, onde a televisão linear ainda é o principal meio de acesso à informação para parcela significativa da população.
+## Contributing
 
----
+Contributions are welcome through pull requests. Every change is reviewed by the author before it is merged. See [CONTRIBUTING.md](CONTRIBUTING.md) for the guidelines.
 
-## Contato e Suporte
+Found a security vulnerability? Please do not open a public issue; email **playline.suporte@gmail.com** instead.
+
+## Support
 
 - 📧 **playline.suporte@gmail.com**
-- 🌐 **[playlinetv.com.br](https://playlinetv.com.br/)**
-- 🐛 **[Issues no GitHub](https://github.com/henrique-noronha/PlayLine/issues)**
+- 🌐 **[playlinetv.com.br](https://playlinetv.com.br/)**, including an FAQ
+- 🐛 **[GitHub Issues](https://github.com/henrique-noronha/PlayLine/issues)**
+
+## License and trademark
+
+Licensed under the **GNU GPLv3**. See [LICENSE](LICENSE).
+
+The "PlayLine" name and logo are reserved for this project. Forks and derivative works must use their own name and visual identity.
 
 ---
 
-## Licença
+<div align="center">
 
-Este projeto é licenciado sob a GPLv3 — veja o arquivo
-[LICENSE](LICENSE) para detalhes.
+*"The signal must stay on air."*
 
-## Contribuições
-
-Contribuições são bem-vindas via Pull Request. Toda
-modificação proposta será analisada pelo autor antes da
-aprovação. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para as diretrizes.
-
-## Marca
-
-O nome "PlayLine" e o logotipo associado são de uso
-exclusivo deste projeto. Forks e derivações devem adotar
-nome e identidade visual próprios.
-
----
-
-> *"O sinal precisa continuar no ar."*
+</div>

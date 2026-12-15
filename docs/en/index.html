@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+
+<title>PlayLine - Free TV Playout Software | Open-Source Broadcast Automation</title>
+<meta name="description" content="PlayLine is free, open-source playout software for TV stations. Schedule automation, logo overlays, remote access and continuous broadcasting, with no commercial licenses.">
+<meta name="keywords" content="playout, playline, television, TV, broadcasting, broadcast automation, playout software, free playout, TV station, channel playout, master control, open source playout">
+<meta name="author" content="Henrique Noronha">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://playlinetv.com.br/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://playlinetv.com.br/">
+<link rel="alternate" hreflang="en" href="https://playlinetv.com.br/en/">
+<link rel="alternate" hreflang="x-default" href="https://playlinetv.com.br/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playlinetv.com.br/en/">
+<meta property="og:title" content="PlayLine | Free TV Playout Software">
+<meta property="og:description" content="Free, open-source TV playout software. Automate your station's programming without commercial licenses or a dedicated engineering team.">
+<meta property="og:image" content="https://playlinetv.com.br/InterfacePlayLine.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="PlayLine">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PlayLine | Free TV Playout Software">
+<meta name="twitter:description" content="Free, open-source TV playout software. Automate your station's programming without commercial licenses or a dedicated engineering team.">
+<meta name="twitter:image" content="https://playlinetv.com.br/InterfacePlayLine.png">
+
+<!-- JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PlayLine",
+  "alternateName": "PlayLine Playout",
+  "description": "Free and open-source TV playout automation system for broadcast stations. Continuous broadcasting, logo overlays, remote access and automated scheduling.",
+  "url": "https://playlinetv.com.br/en/",
+  "downloadUrl": "https://playlinetv.com.br/en/#download",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.2.3",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "keywords": "playout, television, broadcast, TV, automation, broadcasting, TV station, free software",
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/GPL-3.0",
+  "author": { "@type": "Person", "name": "Henrique Noronha" },
+  "codeRepository": "https://github.com/henrique-noronha/PlayLine"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is PlayLine really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes: no subscription, no per-channel license and no time limit. The code is open under the GPLv3 license, which even allows use at commercial stations." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need internet to broadcast?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not for the essentials. Playout uses files already on the computer, so broadcasting continues even if the internet goes down. A connection is only needed for YouTube videos and live streams and for automatic temperature updates." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens after a power outage?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PlayLine continuously saves a resume point. When the machine comes back, it reopens the item that was on air by itself and continues the schedule from there, with no one needed at the station." }
+    },
+    {
+      "@type": "Question",
+      "name": "What computer do I need to run PlayLine?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 or 11, 64-bit, plus the Visual C++ Redistributable and the WebView2 Runtime, both free from Microsoft. For the program output, connect a second monitor or an output card." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which video formats does PlayLine support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "MP4, MKV, MXF, MTS, AVI, MOV and more. The video engine is MPV, so the list of supported formats is broad and includes typical broadcast files." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I operate PlayLine from another computer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. From a browser on any device on the same network, with the PlayLine-Client app, or from outside the station through a VPN. All access is protected by username and password." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to know how to code to use PlayLine?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Operation is visual: you drag videos from the library into the playlist, set the order, and the system handles the rest, including switching between clips and recovering from errors." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages is PlayLine available in?",
+      "acceptedAnswer": { "@type": "Answer", "text": "English, Portuguese and Spanish. The language is chosen in the first-run wizard and can be changed at any time in Settings > Language." }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" type="image/png" href="../FavPlayline.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<!-- SMPTE color bars -->
+<div class="smpte" aria-hidden="true">
+  <span style="background:#c0c0c0"></span>
+  <span style="background:#c0c000"></span>
+  <span style="background:#00c0c0"></span>
+  <span style="background:#00c000"></span>
+  <span style="background:#c000c0"></span>
+  <span style="background:#c00000"></span>
+  <span style="background:#0000c0"></span>
+</div>
+
+<!-- Navigation -->
+<header class="site-nav">
+  <nav class="nav-pill" aria-label="Main">
+    <a class="nav-logo" href="#"><img src="../logo-playline.png" alt="PlayLine" width="743" height="170"></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a class="demo-link" href="../demo/?lang=en">Demo</a>
+      <a href="#how-to-use">How to use</a>
+      <a href="https://github.com/henrique-noronha/PlayLine" target="_blank" rel="noopener">GitHub</a>
+      <a href="#support">Support</a>
+    </div>
+    <div class="nav-end">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="../" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+        <a href="./" hreflang="en" lang="en" aria-current="page" title="English">EN</a>
+      </div>
+      <a class="nav-cta" href="#download">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download
+      </a>
+      <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#features">Features</a>
+  <a class="demo-link" href="../demo/?lang=en">Demo</a>
+  <a href="#how-to-use">How to use</a>
+  <a href="#download">Download</a>
+  <a href="https://github.com/henrique-noronha/PlayLine" target="_blank" rel="noopener">GitHub ↗</a>
+  <a href="#support">Support</a>
+  <a class="nav-mobile-lang" href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+</div>
+
+<main id="content">
+
+<!-- Hero -->
+<div class="hero-wrap">
+<section class="hero">
+  <img class="hero-logo" src="../logo-playline.png" alt="PlayLine" width="743" height="170">
+  <a class="hero-badge" href="#download"><span class="dot" aria-hidden="true"></span> Version 1.2.3 available</a>
+  <h1>Free TV playout software.</h1>
+  <p class="hero-sub">Built for stations that need to stay on air around the clock without depending on commercial licenses or a specialized engineering team.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary btn-lg" href="#download">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download for free
+    </a>
+    <a class="btn btn-outline btn-lg demo-link" href="../demo/?lang=en">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+      Try the interface
+    </a>
+  </div>
+  <p class="hero-meta">Windows 10 or 11 · GPLv3 license</p>
+</section>
+
+<!-- About -->
+<section class="section about" id="about">
+  <div class="reveal">
+    <h2 class="section-title">What is PlayLine</h2>
+    <div class="about-text">
+      <p>PlayLine is a <strong>TV playout automation system</strong> that
+schedules, plays and manages <strong>your station's programming</strong>
+<strong>continuously and automatically</strong>. It was built for stations
+that cannot afford <strong>expensive commercial solutions</strong> and do not
+have <strong>a dedicated engineering team</strong>, without giving up the
+essential features. By keeping these stations <strong>on air around the
+clock</strong>, PlayLine helps <strong>free-to-air television</strong> keep
+fulfilling its role as the main source of information for millions of
+people.</p>
+
+      <p class="about-credit">Already in <strong>daily operation</strong> at a legislative TV station in Brazil, keeping its programming on air around the clock.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- Interface / demo -->
+<div class="screenshot-wrap">
+  <div class="app-stage reveal">
+    <div class="app-frame" id="demo-frame">
+      <picture>
+        <source srcset="../InterfacePlayLine.webp" type="image/webp">
+        <img src="../InterfacePlayLine.png" alt="PlayLine interface: control panel, playlist and media library" width="1914" height="997" fetchpriority="high">
+      </picture>
+      <a class="demo-open" href="../demo/?lang=en" aria-label="Open the PlayLine interactive demo">
+        <span class="demo-open-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+          Open the interactive demo
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="demo-actions">
+    <a class="demo-full" href="../demo/?lang=en">
+      See the full demo
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
+  </div>
+  <p class="demo-mobile-note">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+    <span>The interactive demo, with the full interface, is available on desktop only.</span>
+  </p>
+  <p class="screenshot-caption" id="demo-caption">The full interface: control panel, playlist with calculated start times and media library, all on one screen.<span class="demo-link"> Open the demo to operate the real interface with sample videos.</span></p>
+</div>
+
+<!-- Why -->
+<section class="section" id="why">
+  <h2 class="section-title reveal">Why PlayLine?</h2>
+  <div class="why-grid reveal">
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>Free and open source</h3>
+      <p>No licensing, no subscription, no hidden costs. The code is open under the GPLv3 license and can be audited by anyone.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </div>
+      <h3>Built for operators, not programmers</h3>
+      <p>The interface was designed for journalists, public servants and volunteers. Play, Pause, Next and the playlist right on screen. No command line, no advanced setup.</p>
+      <div class="keys" aria-hidden="true">
+        <span class="key"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>Play</span>
+        <span class="key"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>Pause</span>
+        <span class="key"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="4,4 16,12 4,20"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg>Next</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>The broadcast keeps going if the interface freezes</h3>
+      <p>The video engine and the interface run as separate processes. If the interface closes by accident, the video stays on air. When it reopens, it reconnects automatically and takes back control. After a power outage, PlayLine can start with Windows and resume the schedule from where it stopped.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+  <h2 class="section-title reveal">What PlayLine does</h2>
+  <div class="bento reveal">
+
+    <div class="card f-lib">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+      </div>
+      <h3>Media Library</h3>
+      <p>Automatic thumbnails. Real-time search by name. Supports MP4, MKV, MXF, MTS and more. Organized by subfolders, in the default folder or any other folder on the computer, including external drives.</p>
+    </div>
+
+    <div class="card f-roteiro">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </div>
+      <h3>Playlist</h3>
+      <p>Build the schedule by dragging videos from the library. Reorder, remove, trim each clip and see each item's scheduled start time. Save ready-made playlists to reuse and turn on loop mode for repeating schedules.</p>
+      <div class="card-media">
+        <img src="../roteiro-card.webp" alt="PlayLine playlist, with the on-air clip highlighted and each item's start time" width="1088" height="647" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <div class="card f-live">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      </div>
+      <h3>YouTube and Live Input</h3>
+      <p>Add YouTube videos or live streams and capture devices (webcam, capture card, HDMI camera) as playlist items, with a preview before going on air and automatic reconnection if the signal drops.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+      </div>
+      <h3>CUT and FTB Transitions</h3>
+      <p>Switch clips without a black frame, with a hard cut (CUT) or a fade to black (FTB) of adjustable duration. Set the default for the whole schedule and exceptions for specific clips.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <h3>Logo Overlays</h3>
+      <p>Up to 2 logos at once in any corner of the screen. Each playlist item can have its own overlay settings: for example, turn a logo on for a single clip and it disappears automatically when the clip ends, with no manual action.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3>Clock and Weather</h3>
+      <p>Time, temperature and city overlaid on the video. Build your own list of up to 30 Brazilian cities by searching their names, or enter the temperature manually.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <h3>Real-Time Preview</h3>
+      <p>Monitor what is on air directly in the interface, without leaving the control screen.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      </div>
+      <h3>Remote Access</h3>
+      <p>Operate from any machine on the network through a browser or PlayLine-Client, without installing the server. Upload videos from another computer with PlayIngest. Access is protected by a username and password that you can change in the interface.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <h3>Playout Log and Statistics</h3>
+      <p>Every playback is logged with date, time and duration. Browse the log by day and the most-played ranking, with the total hours on air.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- How to use -->
+<section class="section" aria-labelledby="how-to-use">
+  <h2 class="section-title reveal" id="how-to-use">How to use</h2>
+  <div class="steps reveal">
+    <div class="card step">
+      <span class="step-num">Step 01</span>
+      <h3>Extract and organize</h3>
+      <p>Extract <code>PlayLine.v1.2.3.zip</code> and copy your videos to the <code>Biblioteca</code> (library) folder, or choose another folder in the first-run setup wizard (and at any time in <code>Settings &gt; Library</code>). If needed, create subfolders to organize the content, for example <code>Commercials</code>, <code>Programs</code>, <code>Bumpers</code>. The folders you create show up automatically as categories in the interface.</p>
+    </div>
+    <div class="card step">
+      <span class="step-num">Step 02</span>
+      <h3>Run and set up</h3>
+      <p>Open <code>PlayLine.exe</code>. On first launch, a wizard asks for the interface language (English, Portuguese or Spanish), a username and password, and the library folder. When it finishes, the Control Panel opens automatically. We recommend setting your own username and password: the default pair (<code>playline</code> / <code>playline</code>) is public. Everything can be changed later in <code>Settings</code>.</p>
+    </div>
+    <div class="card step">
+      <span class="step-num">Step 03</span>
+      <h3>Build the playlist and go on air</h3>
+      <p>Drag videos from the library into the playlist, set up logos, the clock and weather overlay and the transition between clips (CUT or FTB), and start the schedule. The program output goes over HDMI to a second monitor, switcher or vision mixer. PlayLine automatically detects the connected device's dimensions, whatever the resolution or channel.</p>
+    </div>
+    <div class="card step">
+      <span class="step-num">Step 04 · Optional</span>
+      <h3>Control from another machine</h3>
+      <p>To operate the interface from another computer on the same network, copy <code>PlayLine-Client.exe</code>, included in the <code>.zip</code>, to that machine and run it. Enter the server computer's IP address and click connect. Alternatively, open <code>http://&lt;IP&gt;:18000</code> in a browser on any device. To upload videos to the library from another machine, use <code>PlayIngest.exe</code> with the same IP and login. Outside the station network, connect through a VPN instead of exposing the server to the internet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
+<section class="section" id="download">
+
+  <div class="dl-card reveal">
+    <h2 class="dl-title">PlayLine v1.2.3</h2>
+    <p class="dl-sub">Windows 10 or later</p>
+    <p>Complete package for the playout machine. Includes the server, MPV daemon, interface, PlayLine-Client and PlayIngest.</p>
+    <span class="dl-meta">PlayLine.v1.2.3.zip · Windows x64</span>
+    <span class="dl-meta dl-hash">SHA-256: 5c5987d394f45a78ca541ad5b92a3507835f21470bdd13401797f080b60abec1</span>
+    <!-- A button, not a link: with no href there is no "open in new tab",
+         middle click or "copy link address" to skip the form. -->
+    <button type="button" class="btn btn-primary" id="btn-download-zip" data-href="https://github.com/henrique-noronha/PlayLine/releases/download/v1.2.3/PlayLine.v1.2.3.zip">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download .zip
+    </button>
+  </div>
+
+  <div class="dl-help">
+    <strong>If it fails to open</strong>
+    <p>If you see an error such as <code>VCRUNTIME140.dll was not found</code> or <code>MSVCP140.dll was not found</code>, install the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Visual C++ Redistributable</a>.</p>
+    <p>If the PlayLine window does not open or freezes on startup, install the <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>. Both are free and provided by Microsoft.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <h2 class="section-title reveal">Frequently asked questions</h2>
+
+  <div class="faq-list reveal">
+
+    <details class="faq-item">
+      <summary>Is PlayLine really free?</summary>
+      <div class="faq-answer">
+        Yes: no subscription, no per-channel license and no time limit. The code is open under the GPLv3 license, which even allows use at commercial stations. You download, install and operate it without paying anyone.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do I need internet to broadcast?</summary>
+      <div class="faq-answer">
+        Not for the essentials. Playout uses files already on the computer, so broadcasting continues even if the internet goes down. A connection is only needed for the features that depend on it: YouTube videos and live streams, and automatic temperature updates in the clock overlay.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What happens after a power outage?</summary>
+      <div class="faq-answer">
+        PlayLine continuously saves a resume point. When the machine comes back, it reopens the item that was on air by itself and continues the schedule from there, with no one needed at the station. The interrupted clip restarts from the beginning, and the schedule continues in its original order, without trying to make up the lost time.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What computer do I need?</summary>
+      <div class="faq-answer">
+        Windows 10 or 11, 64-bit. You also need the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Visual C++ Redistributable</a> and the <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>, both free from Microsoft and usually already installed. For the program output, connect a second monitor or an output card: the signal goes there automatically, while the operator interface stays on the main screen.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Which video formats are supported?</summary>
+      <div class="faq-answer">
+        MP4, MKV, MXF, MTS, AVI, MOV and more. The video engine is MPV, the same one used by professional players, so the list of supported formats is broad and includes typical broadcast files.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I operate it from another computer?</summary>
+      <div class="faq-answer">
+        Yes, in three ways. From a browser on any device on the same network, at <code>http://&lt;IP&gt;:18000</code>. With <code>PlayLine-Client.exe</code>, a lightweight app for remote machines included in the download. And from outside the station through a VPN, without exposing the server to the internet. All access is protected by username and password.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do I need to know how to code?</summary>
+      <div class="faq-answer">
+        No. PlayLine was built for stations without a dedicated engineering team. Operation is visual: you drag videos from the library into the playlist, set the order, and the system handles the rest, including switching between clips and recovering from errors.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Which languages is PlayLine available in?</summary>
+      <div class="faq-answer">
+        English, Portuguese and Spanish. The language is chosen in the first-run wizard and can be changed at any time in <code>Settings &gt; Language</code>. The English version follows international playout automation terminology (Playlist, On Air, Playout Log).
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- Support -->
+<section class="section" id="support">
+  <h2 class="section-title reveal">Need help?</h2>
+  <p class="support-text">Couldn't find the answer in the <a href="#faq">FAQ</a>? Found a bug or want to suggest an improvement? Get in touch and we will reply as soon as possible.</p>
+  <div class="support-mail">
+    <a href="mailto:playline.suporte@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      playline.suporte@gmail.com
+    </a>
+  </div>
+</section>
+
+<!-- Tagline -->
+<div class="tagline">
+  <div class="tagline-bars" aria-hidden="true">
+    <span style="background:#c0c0c0"></span>
+    <span style="background:#c0c000"></span>
+    <span style="background:#00c0c0"></span>
+    <span style="background:#00c000"></span>
+    <span style="background:#c000c0"></span>
+    <span style="background:#c00000"></span>
+    <span style="background:#0000c0"></span>
+  </div>
+  <p>"The signal must stay on air."</p>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-links">
+    <a href="https://github.com/henrique-noronha/PlayLine" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/henrique-noronha/PlayLine/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3 License</a>
+  </div>
+  <p>PlayLine · Developed by <strong>Henrique Noronha Fernandes</strong> · Licensed under GPLv3</p>
+</footer>
+
+<!-- Modal: details before the download -->
+<div class="lead-modal-backdrop" id="lead-modal-backdrop">
+  <div class="lead-modal" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <h3 id="lead-modal-title">Before you download</h3>
+    <p class="lead-sub">It takes 10 seconds and helps us understand who uses PlayLine around the world.</p>
+
+    <div class="lead-field">
+      <label for="lead-email">Email</label>
+      <input type="email" id="lead-email" autocomplete="email" placeholder="you@station.com">
+    </div>
+
+    <div class="lead-field">
+      <span class="lead-label">How will you use PlayLine?</span>
+      <div class="lead-radio-group">
+        <!-- The values match the Google Form options (in Portuguese) -->
+        <label class="lead-radio-row">
+          <input type="radio" name="lead-usage" id="lead-usage-org" value="Emissora/Instituição">
+          TV station or institution
+        </label>
+        <label class="lead-radio-row">
+          <input type="radio" name="lead-usage" id="lead-usage-personal" value="Uso pessoal/Testes/Estudos">
+          Personal use, testing or study
+        </label>
+      </div>
+    </div>
+
+    <div class="lead-field" id="lead-org-field">
+      <label for="lead-org">Station or institution name</label>
+      <input type="text" id="lead-org" autocomplete="organization" placeholder="e.g. Riverside Community TV">
+    </div>
+
+    <div class="lead-field">
+      <label for="lead-city">City and state or country</label>
+      <input type="text" id="lead-city" placeholder="e.g. Lisbon, Portugal">
+    </div>
+
+    <label class="lead-check">
+      <input type="checkbox" id="lead-consent">
+      I agree to be contacted for research or feedback about PlayLine
+    </label>
+
+    <p class="lead-privacy">Your email is used only to contact you about PlayLine and is never shared with third parties. You can ask for it to be deleted at any time at <a href="mailto:playline.suporte@gmail.com">playline.suporte@gmail.com</a>.</p>
+
+    <p class="lead-error" id="lead-error">Choose how you will use it and fill in your email and city (plus the name, for a station).</p>
+
+    <div class="lead-actions">
+      <button type="button" class="lead-close" id="lead-cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="lead-submit">Download .zip</button>
+    </div>
+  </div>
+</div>
+<iframe name="lead-gform-target" style="display:none" title="Form submission"></iframe>
+
+<script src="../site.js"></script>
+</body>
+</html>
