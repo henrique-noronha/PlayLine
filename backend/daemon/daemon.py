@@ -999,13 +999,18 @@ class MPVDaemon:
     _CORE_IDLE_GRACE = 0.4  # s — tolera blips de core_idle durante troca de clipe sem cortar o preview
 
     async def _preview_task_mpv_screenshot(self, max_duration: Optional[float] = None):
-        """Captura frames via screenshot interno do MPV a ~20 fps."""
+        """Captura frames via screenshot interno do MPV no FPS de preview.FPS."""
         loop = asyncio.get_event_loop()
         deadline = (time.monotonic() + max_duration) if max_duration else None
+        interval = 1.0 / preview.FPS
+        last_tick = 0.0
         while not self._preview_restart.is_set():
             if deadline is not None and time.monotonic() >= deadline:
                 return
-            await asyncio.sleep(0.05)   # alvo 20 fps (limitado pelo tempo de captura)
+            # Desconta o tempo da captura anterior, senão o FPS real fica abaixo do alvo
+            wait = interval - (time.monotonic() - last_tick)
+            await asyncio.sleep(wait if wait > 0.005 else 0.005)
+            last_tick = time.monotonic()
             if self._mpv_dead or self._mpv is None or not self._clients:
                 continue
             try:

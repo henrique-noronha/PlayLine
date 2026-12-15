@@ -11,7 +11,9 @@ logger = logging.getLogger("mpv_daemon")
 _CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
 _W, _H = 720, 405   # 16:9, mesma resolução alvo do preview via MPV
-_FPS   = 10
+# PLAYLINE_PREVIEW_FPS sobe o FPS do preview (ex.: 30 para gravar vídeo); padrão 10
+# para não pesar em máquinas fracas. Lida quando o daemon inicia.
+_FPS   = max(1, min(60, int(os.environ.get("PLAYLINE_PREVIEW_FPS", "10") or 10)))
 _Q     = "5"        # qualidade MJPEG do ffmpeg (2=melhor, 31=pior)
 
 _OUTPUT_IDX = int(os.environ.get("PLAYLINE_DDAGRAB_OUTPUT", "1"))

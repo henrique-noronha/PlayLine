@@ -1,6 +1,7 @@
 """Captura de frame do MPV para preview em tempo real no browser (fallback sem monitor secundário)."""
 import io
 import logging
+import os
 import time
 from typing import Optional
 
@@ -8,6 +9,9 @@ logger = logging.getLogger("mpv_daemon")
 
 _W = 720   # largura alvo do preview em pixels
 _Q = 82    # qualidade JPEG (0-95)
+
+# Alvo de FPS do fallback; PLAYLINE_PREVIEW_FPS sobrescreve (mesma variável do ddagrab).
+FPS = max(1, min(60, int(os.environ.get("PLAYLINE_PREVIEW_FPS", "20") or 20)))
 
 _LAST_FAIL_LOG    = 0.0
 _FAIL_LOG_INTERVAL = 10.0  # segundos mínimos entre logs de falha repetida
@@ -39,7 +43,9 @@ def capture_jpeg(mpv) -> Optional[bytes]:
             return None
         # Força sempre saída 16:9 para não quebrar proporção no canvas
         _H = round(_W * 9 / 16)
-        img = img.resize((_W, _H), Image.LANCZOS)
+        # BILINEAR: reduzindo para 720 px fica visualmente igual ao LANCZOS e custa
+        # bem menos CPU, o que importa para sustentar FPS alto.
+        img = img.resize((_W, _H), Image.BILINEAR)
         buf = io.BytesIO()
         img.save(buf, "JPEG", quality=_Q, optimize=False)
         return buf.getvalue()
