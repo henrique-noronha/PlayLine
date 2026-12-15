@@ -1,5 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
 
 <title>PlayLine - Sistema de Playout para TV | Software Gratuito de Broadcasting</title>
 <meta name="description" content="PlayLine é um software gratuito de playout televisivo para emissoras de TV. Automação de programação, sobreposição de logos, acesso remoto e transmissão contínua. Broadcasting sem licenças comerciais.">
@@ -98,732 +103,480 @@
 <link rel="icon" type="image/png" href="FavPlayline.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+/* ═══════════════════════════════════════════════════════════════════════
+   Design tokens: cores, tipografia, espaçamentos, raios e sombras.
+   Tudo o que for visual sai daqui; as regras abaixo só usam as variáveis.
+   ═══════════════════════════════════════════════════════════════════════ */
 :root {
-  --bg:      #0d1117;
-  --surface: #111827;
-  --surf2:   #1a2332;
-  --border:  #2d3748;
-  --accent:  #4f8ef7;
-  --accent-h:#3b7de8;
-  --text:    #e5e7eb;
-  --muted:   #6b7280;
-  --body:    #9ca3af;   /* texto corrido: contraste maior que o --muted, que agora e so para rotulos */
-  --green:   #22c55e;
-  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  /* Superfícies */
+  --bg:            #07080a;
+  --bg-raised:     #0b0c0f;
+  --surface:       #0f1013;
+  --surface-2:     #16181c;
+  --border:        rgba(255,255,255,.08);
+  --border-strong: rgba(255,255,255,.14);
+  --border-hover:  rgba(255,255,255,.20);
+
+  /* Texto (contraste sobre --bg: 17:1 / 8,6:1 / 6,3:1) */
+  --text:   #f4f5f6;
+  --text-2: #a3a9b2;
+  --text-3: #8b919a;
+
+  /* Destaque único: o verde do logo */
+  --accent:       #08c973;
+  --accent-hover: #2bdc8b;
+  --accent-ink:   #03140b;   /* texto sobre o verde: contraste 9:1 */
+  --accent-soft:  rgba(8,201,115,.12);
+  --accent-line:  rgba(8,201,115,.40);
+  --accent-glow:  rgba(8,201,115,.22);
+  --danger:       #f87171;
+
+  /* Tipografia */
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --fs-hero: clamp(38px, 6.4vw, 68px);
+  --fs-h2:   clamp(28px, 4.2vw, 44px);
+  --fs-h3:   17px;
+  --fs-lead: clamp(17px, 1.6vw, 19px);
+  --fs-body: 16px;
+  --fs-sm:   14px;
+  --fs-xs:   13px;
+  --track-tight: -.03em;
+  --track-title: -.02em;
+
+  /* Espaçamentos */
+  --gutter: 24px;
+  --container: 1120px;
+  --container-wide: 1200px;
+  --section-y: clamp(48px, 6vw, 80px);   /* por lado: entre duas seções somam 96 a 160px */
+  --nav-top: 16px;
+  --nav-h: 56px;
+
+  /* Raios */
+  --r-sm:   8px;
+  --r:      12px;
+  --r-lg:   16px;
+  --r-pill: 999px;
+
+  /* Sombras */
+  --shadow-nav:   0 8px 32px rgba(0,0,0,.45);
+  --shadow-card:  0 1px 0 rgba(255,255,255,.04) inset;
+  --shadow-frame: 0 50px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6);
+
+  /* Movimento */
+  --ease: cubic-bezier(.16,1,.3,1);
+  --t-fast: 150ms;
+  --t: 220ms;
+}
+@media (max-width: 640px) {
+  :root { --gutter: 16px; --nav-top: 12px; }
 }
 
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body {
   background: var(--bg);
-  color: var(--text);
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: var(--fs-body);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
+@supports (overflow: clip) { body { overflow-x: clip; } }
+img { max-width: 100%; }
+strong { color: var(--text); font-weight: 600; }
+a { color: inherit; }
+[id] { scroll-margin-top: calc(var(--nav-top) + var(--nav-h) + 24px); }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+code {
+  font-family: var(--mono);
+  font-size: .86em;
+  font-weight: 400;
+  color: #d7dade;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 6px;
+  overflow-wrap: anywhere;
+}
 
-/* ── SMPTE color bars ── */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 300;
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { top: 16px; }
+
+/* ── Barras de cor (assinatura de TV) ── */
 .smpte {
-  height: 4px;
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
   display: flex;
+  z-index: 120;
 }
 .smpte span { flex: 1; }
 
-/* ── Nav ── */
-nav {
-  padding: 0 40px 0 0px;
-  height: 60px;
+/* ── Navegação em cápsula ── */
+.site-nav {
+  position: fixed;
+  top: var(--nav-top);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+.nav-pill {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 980px;
+  height: var(--nav-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  background: rgba(13,17,23,.94);
-  backdrop-filter: blur(10px);
-  z-index: 100;
-  overflow: hidden;
+  gap: 16px;
+  padding: 0 8px 0 18px;
+  background: rgba(15,16,19,.72);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-nav);
 }
-.nav-logo {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: -.02em;
-}
-.nav-logo img {
-  display: inline-block !important;
-  width: auto !important;
-  height: 120px !important;
-  object-fit: contain !important;
-  vertical-align: middle !important;
-}
-.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+.nav-logo img { display: block; height: 22px; width: auto; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
 .nav-links a {
-  color: var(--muted);
+  color: var(--text-2);
   text-decoration: none;
-  font-size: 13px;
-  transition: color .15s;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  transition: color var(--t-fast), background var(--t-fast);
 }
-.nav-links a:hover { color: var(--text); }
-
-/* ── Buttons ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: background .15s, transform .1s;
-  font-family: inherit;
-}
-.btn:active { transform: scale(.98); }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-h); }
-.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-.btn-outline:hover { background: var(--surface); }
-.btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 8px; }
-
-/* ── Hero ── */
-.hero {
-  padding: 64px 40px 64px;
-  text-align: center;
-  max-width: 780px;
-  margin: 0 auto;
-}
-.hero-badge {
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.nav-end { display: flex; align-items: center; gap: 6px; }
+.nav-cta {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  padding: 5px 14px;
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 32px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  background: #e9ebee;
+  color: #07080a;
+  font-size: var(--fs-sm);
+  font-weight: 600;
   text-decoration: none;
+  transition: background var(--t-fast), transform var(--t-fast);
 }
-.hero-badge:hover { border-color: var(--accent); color: var(--text); }
-.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-.hero-eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-.hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3.8vw, 42px);
-  font-weight: 800;
-  letter-spacing: -.03em;
-  line-height: 1.15;
-  color: var(--text);
-  margin-bottom: 20px;
-}
-.about-text {
-  max-width: 700px;
-  margin: 20px auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.about-text p {
-  font-size: 17px;
-  color: var(--body);
-  line-height: 1.75;
-  text-align: left;
-  max-width: 65ch;
-  margin: 0 auto;
-}
-.about-credit {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.7;
-  text-align: left;
-  max-width: 65ch;
-  margin: 4px auto 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-}
-.hero-sub {
-  font-size: 19px;
-  color: var(--body);
-  max-width: 520px;
-  margin: 0 auto 40px;
-  line-height: 1.55;
-}
-.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.nav-cta:hover { background: #ffffff; }
+.nav-cta:active { transform: scale(.98); }
 
-/* ── Screenshot ── */
-.screenshot-wrap {
-  max-width: 980px;
-  margin: 0 auto 88px;
-  padding: 0 40px;
-}
-/* ── Sections ── */
-.section { padding: 80px 40px; }
-.section-label {
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-.section-title {
-  font-family: var(--font-display);
-  text-align: center;
-  font-size: clamp(26px, 4vw, 40px);
-  font-weight: 800;
-  letter-spacing: -.03em;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-.section-sub {
-  text-align: center;
-  color: var(--body);
-  font-size: 15px;
-  max-width: 460px;
-  margin: 0 auto 52px;
-}
-
-/* ── Features grid ── */
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.feature {
-  background: var(--surface);
-  padding: 30px 26px;
-  transition: background .15s;
-}
-.feature {
-  position: relative;
-  transition: background .15s, transform .15s, box-shadow .15s;
-}
-.feature:hover {
-  background: var(--surf2);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0,0,0,.35);
-}
-.feature-icon {
-  width: 40px;
-  height: 40px;
-  background: rgba(79,142,247,.12);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-.feature h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; letter-spacing: -.015em; }
-.feature p  { font-size: 13.5px; color: var(--body); line-height: 1.6; }
-
-/* ── Steps ── */
-.steps-bg {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 40px 40px !important;
-}
-.steps {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: var(--surface);
-  padding: 30px 26px;
-  transition: background .15s;
-}
-.step:hover { background: var(--surf2); }
-.step-num {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .15em;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-.step h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -.015em; }
-.step p  { font-size: 13.5px; color: var(--body); line-height: 1.65; }
-.step code {
-  font-family: 'Courier New', monospace;
-  background: var(--surf2);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 2px 7px;
-  font-size: 12px;
-  color: var(--text);
-}
-
-/* ── Download ── */
-.download-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  max-width: 700px;
-  margin: 0 auto;
-}
-.dl-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: border-color .15s;
-}
-.dl-card:hover { border-color: var(--accent); }
-.dl-icon {
-  width: 42px;
-  height: 42px;
-  background: rgba(79,142,247,.12);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
-}
-.dl-card h3 { font-size: 14px; font-weight: 600; color: var(--text); }
-.dl-card p  { font-size: 12px; color: var(--muted); line-height: 1.55; flex: 1; }
-.dl-meta    { font-size: 11px; color: var(--muted); font-family: monospace; }
-
-/* ── Perguntas frequentes ── */
-.faq-list {
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.faq-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  transition: border-color .15s;
-}
-.faq-item[open] { border-color: var(--accent); }
-.faq-item summary {
-  padding: 18px 22px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after {
-  content: "+";
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--muted);
-  flex-shrink: 0;
-  line-height: 1;
-}
-.faq-item[open] summary::after { content: "−"; color: var(--accent); }
-.faq-item summary:hover { color: var(--accent); }
-.faq-answer {
-  padding: 0 22px 20px;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--body);
-}
-.faq-answer a { color: var(--accent); text-decoration: none; }
-.faq-answer a:hover { text-decoration: underline; }
-.faq-answer code {
-  background: var(--surf2);
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 13px;
-}
-@media (max-width: 640px) {
-  .faq-item summary { padding: 16px 18px; font-size: 14px; }
-  .faq-answer { padding: 0 18px 18px; font-size: 14px; }
-}
-
-/* ── Modal: dados antes do download ── */
-.lead-modal-backdrop {
-  position: fixed; inset: 0; z-index: 200;
-  background: rgba(5,8,14,.72);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  display: none;
-  align-items: center; justify-content: center;
-  padding: 20px;
-}
-.lead-modal-backdrop.open { display: flex; }
-.lead-modal {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
-  max-width: 420px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-.lead-modal h3 {
-  font-family: var(--font-display);
-  font-size: 18px;
-  margin: 0 0 6px;
-  color: var(--text);
-}
-.lead-modal .lead-sub {
-  font-size: 13px;
-  color: var(--body);
-  margin: 0 0 20px;
-  line-height: 1.5;
-}
-.lead-field { margin-bottom: 14px; }
-.lead-field label,
-.lead-field .lead-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-.lead-field input[type=text],
-.lead-field input[type=email] {
-  width: 100%;
-  box-sizing: border-box;
-  background: var(--surf2);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 9px 11px;
-  font-size: 14px;
-  color: var(--text);
-  font-family: inherit;
-}
-.lead-field input:focus { outline: none; border-color: var(--accent); }
-.lead-field.lead-hidden { display: none; }
-.lead-radio-group { display: flex; flex-direction: column; gap: 8px; }
-.lead-radio-row {
-  display: flex; align-items: center; gap: 9px;
-  font-size: 13px; color: var(--text);
-  border: 1px solid var(--border); border-radius: 7px;
-  padding: 9px 11px; cursor: pointer;
-  transition: border-color .15s, background .15s;
-}
-.lead-radio-row:hover { border-color: var(--accent); }
-.lead-radio-row.checked { border-color: var(--accent); background: rgba(79,142,247,.08); }
-.lead-radio-row input { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
-.lead-check {
-  display: flex; align-items: flex-start; gap: 8px;
-  font-size: 12px; color: var(--body); line-height: 1.5;
-  margin-bottom: 18px; cursor: pointer;
-}
-.lead-check input { margin-top: 3px; flex-shrink: 0; }
-.lead-privacy {
-  font-size: 11px; color: var(--muted); line-height: 1.5;
-  margin: 0 0 18px;
-}
-.lead-privacy a { color: var(--accent); text-decoration: none; }
-.lead-error {
-  font-size: 12px; color: #f87171;
-  margin: -8px 0 14px; display: none;
-}
-.lead-error.show { display: block; }
-.lead-actions { display: flex; gap: 10px; align-items: center; }
-.lead-close {
-  background: none; border: none; color: var(--muted);
-  font-size: 13px; cursor: pointer; padding: 9px 14px;
-  font-family: inherit;
-}
-.lead-close:hover { color: var(--text); }
-.lead-modal .lead-actions .btn { flex: 1; justify-content: center; }
-.lead-modal .lead-actions .btn[disabled] { opacity: .6; cursor: default; }
-@media (max-width: 480px) {
-  .lead-modal { padding: 22px; }
-}
-
-#download {
-  position: relative;
-  overflow: hidden;
-  background: url('images/ChatGPT Image 23 de jul. de 2026, 10_55_21.png') center center / cover fixed;
-}
-/* Título da seção de download: a foto tem monitores e números claros bem atrás
-   do texto. Este halo escuro cria uma "poça" de contraste que some nas bordas,
-   sem virar mais uma caixa competindo com o card logo abaixo. */
-.dl-heading {
-  position: relative;
-  max-width: 380px;
-  margin: 0 auto 26px;
-  padding: 22px 30px 18px;
-  background: rgba(17,24,39,0.82);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-.dl-heading .section-sub { margin-bottom: 0; }
-#download .section-title { text-shadow: 0 2px 20px rgba(0,0,0,.55); }
-#download .dl-heading + div { margin-top: 0; }
-
-#download::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  /* Escurecimento forte no miolo: a foto fica como ambiente, sem competir com
-     o texto do card. O desfoque e a dessaturação empurram a imagem pro fundo. */
-  background: linear-gradient(to bottom, rgba(13,17,23,1) 10%, rgba(13,17,23,0.40) 15%, rgba(13,17,23,0.86) 35%, rgba(13,17,23,1) 100%);
-  -webkit-backdrop-filter: blur(1px) saturate(0.75);
-  backdrop-filter: blur(1px) saturate(0.75);
-  z-index: 0;
-}
-#download::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 700px;
-  height: 400px;
-  background: radial-gradient(ellipse, rgba(79,142,247,0.10) 0%, transparent 60%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  z-index: 0;
-}
-#download > * { position: relative; z-index: 1; }
-
-/* ── Footer ── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 40px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-.footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 14px; }
-.footer-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
-.footer-links a:hover { color: var(--text); }
-
-/* ── Responsive ── */
-/* ── Tablet ── */
-@media (max-width: 1024px) {
-  .steps { grid-template-columns: repeat(2, 1fr); }
-  .features { grid-template-columns: repeat(2, 1fr); }
-  .hero h1 { font-size: clamp(22px, 3.5vw, 34px); }
-}
-
-/* ── Mobile ── */
-@media (max-width: 768px) {
-  nav { padding: 0 12px 0 0; justify-content: flex-start; gap: 0; }
-  .nav-hamburger { margin-left: auto; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
-  .hero { padding: 48px 20px 36px; }
-  .hero > img { max-width: 220px !important; }
-  .hero-sub { font-size: 17px; margin-bottom: 28px; }
-  /* No celular os dois botões ocupam a largura toda, em vez de ficarem espremidos lado a lado */
-  .hero-actions { flex-direction: column; align-items: stretch; }
-  .hero-actions .btn { justify-content: center; }
-  .about-text p { font-size: 16px; }
-  .screenshot-wrap { padding: 0 16px; margin-bottom: 48px; }
-  .section { padding: 48px 20px; }
-  .features { grid-template-columns: 1fr !important; }
-  .steps { grid-template-columns: 1fr; }
-  .download-cards { grid-template-columns: 1fr; }
-  .dl-card { padding: 20px; }
-  footer { padding: 24px 20px; }
-  .footer-links { flex-wrap: wrap; gap: 16px; }
-  .hero-wrap, #download { background-attachment: scroll; }
-  .about-text p { font-size: 16px; }
-  .feature h3 { font-size: 16px; }
-  .feature p  { font-size: 15px; }
-  .step h3    { font-size: 17px; }
-  .step p     { font-size: 15px; }
-  .dl-card h3 { font-size: 15px; }
-  .dl-card p  { font-size: 14px; }
-  .section-sub { font-size: 15px; }
-  h2#como-usar { padding: 40px 20px 24px !important; }
-  h2#como-usar + div { padding: 0 20px 48px !important; }
-  #suporte { padding: 48px 20px !important; }
-}
-
-/* ── Dot grid background ── */
-body {
-  background-image: radial-gradient(circle, rgba(45,55,72,0.55) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* ── Hero glow + scanlines ── */
-.hero-wrap {
-  position: relative;
-  overflow: hidden;
-  background: url('images/gemini-2.5-flash-image_An_angled_view_of_a_minimalist_broadcast_master_control_desk_at_night._Two_moder-0.jpg') center top / cover fixed;
-}
-.hero-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  /* Topo da página: a imagem passa por trás do menu e da logo, então precisa de
-     bastante escurecimento já no começo, senão os links do menu somem na foto. */
-  background: linear-gradient(to bottom, rgba(13, 17, 23, 0.84) 0%, rgba(13, 17, 23, 0.90) 55%, rgba(13, 17, 23, 1) 100%);
-  -webkit-backdrop-filter: blur(1px) saturate(0.75);
-  backdrop-filter: blur(1px) saturate(0.75);
-  z-index: 0;
-}
-.hero-wrap::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 800px;
-  height: 500px;
-  background: radial-gradient(ellipse, rgba(34, 197, 94, 0.12) 0%, transparent 60%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  z-index: 0;
-}
-.hero-wrap > * { position: relative; z-index: 1; }
-
-/* ── Scroll fade-in ── */
-.fade-up {
-  opacity: 0;
-  transform: translateY(56px) scale(0.96);
-  transition: opacity .7s cubic-bezier(0.16, 1, 0.3, 1), transform .7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.fade-up.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .fade-up { opacity: 1; transform: none; transition: none; }
-}
-
-/* ── Mobile hamburger ── */
 .nav-hamburger {
   display: none;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   background: none;
   border: none;
+  border-radius: var(--r-sm);
   cursor: pointer;
-  padding: 4px;
   flex-shrink: 0;
 }
+.nav-hamburger:hover { background: rgba(255,255,255,.06); }
 .nav-hamburger span {
   display: block;
+  width: 18px;
   height: 2px;
   background: var(--text);
   border-radius: 2px;
-  transition: transform .25s, opacity .25s;
+  transition: transform var(--t), opacity var(--t);
 }
 .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-hamburger.open span:nth-child(2) { opacity: 0; }
 .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 .nav-mobile {
   display: none;
   position: fixed;
-  top: 60px;
-  left: 0;
-  right: 0;
-  background: rgba(13,17,23,.97);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  top: calc(var(--nav-top) + var(--nav-h) + 8px);
+  left: var(--gutter);
+  right: var(--gutter);
   z-index: 99;
   flex-direction: column;
-  padding: 8px 0;
+  padding: 6px;
+  background: rgba(15,16,19,.96);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-nav);
 }
 .nav-mobile.open { display: flex; }
 .nav-mobile a {
   color: var(--text);
   text-decoration: none;
-  font-size: 17px;
-  padding: 15px 24px;
-  border-bottom: 1px solid var(--border);
-  transition: background .1s;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 13px 14px;
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast);
 }
-.nav-mobile a:last-child { border-bottom: none; }
-.nav-mobile a:hover { background: var(--surface); }
+.nav-mobile a:hover { background: rgba(255,255,255,.06); }
 
-/* ── Hero: selo, botões e linha de apoio ── */
-.hero-badge { margin-bottom: 22px; }
-.hero-actions { margin-bottom: 18px; }
-.hero-meta {
-  font-size: 12.5px;
-  color: var(--muted);
-  letter-spacing: .02em;
+@media (max-width: 880px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
 }
-
-/* ── Screenshot dentro de moldura de navegador ── */
-.screenshot-caption {
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 18px;
-  max-width: 560px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
+@media (max-width: 380px) {
+  .nav-cta { padding: 0 11px; }
 }
 
-
-/* ── Card de download: título e subtítulo migraram para dentro dele ── */
-.dl-title {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -.02em;
+/* ── Botões ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), box-shadow var(--t), transform var(--t-fast);
+}
+.btn:active { transform: scale(.98); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 24px -8px var(--accent-glow);
+}
+.btn-primary:hover { background: var(--accent-hover); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 32px -8px rgba(8,201,115,.45); }
+.btn-outline {
+  background: rgba(255,255,255,.03);
   color: var(--text);
+  border-color: var(--border-strong);
 }
-.dl-sub {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: -4px;
+.btn-outline:hover { background: rgba(255,255,255,.07); border-color: var(--border-hover); }
+.btn-lg { height: 50px; padding: 0 24px; }
+
+/* ── Layout de seções ── */
+main { display: block; }
+.section { padding: var(--section-y) var(--gutter); }
+.container { max-width: var(--container); margin: 0 auto; }
+.section-title {
+  color: var(--text);
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+  line-height: 1.12;
+  text-wrap: balance;
+  margin-bottom: 48px;
+}
+
+/* ── Hero ── */
+.hero-wrap { position: relative; isolation: isolate; }
+.hero-wrap::before {
+  /* Brilho verde vindo do topo, como uma luz de estúdio */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 920px;
+  background:
+    radial-gradient(55% 45% at 50% 0%, rgba(8,201,115,.16), transparent 72%),
+    radial-gradient(35% 30% at 50% 6%, rgba(255,255,255,.05), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-wrap::after {
+  /* Grade fina que some nas bordas */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 820px;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 18%, #000 20%, transparent 72%);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 18%, #000 20%, transparent 72%);
+  z-index: -1;
+  pointer-events: none;
+}
+.hero {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: calc(var(--nav-top) + var(--nav-h) + clamp(56px, 9vw, 112px)) var(--gutter) 24px;
+  text-align: center;
+}
+.hero-logo {
+  display: block;
+  width: clamp(200px, 26vw, 300px);
+  height: auto;
+  margin: 0 auto 36px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 11px;
+  margin-bottom: 26px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: rgba(255,255,255,.03);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+.hero-badge:hover { border-color: var(--accent-line); color: var(--text); background: var(--accent-soft); }
+.hero-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(8,201,115,.18);
+  flex-shrink: 0;
+}
+.hero h1 {
+  color: var(--text);
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  letter-spacing: var(--track-tight);
+  line-height: 1.04;
+  text-wrap: balance;
+  margin-bottom: 24px;
+}
+.hero-sub {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 580px;
+  margin: 0 auto 40px;
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.hero-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  letter-spacing: .01em;
+}
+
+/* ── O que é ── */
+.about { padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(56px, 7vw, 88px); }
+.about .section-title { margin-bottom: 32px; }
+.about-text {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about-text p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.about-text .about-credit {
+  position: relative;
+  font-size: 15px;
+  padding: 20px 0 0 22px;
+  border-top: 1px solid var(--border);
+}
+.about-credit::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 30px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(8,201,115,.16);
+}
+
+/* ── Demonstração: a interface real como protagonista ── */
+.screenshot-wrap {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter) calc(var(--section-y) * 1.4);
+}
+.app-stage { position: relative; isolation: isolate; }
+.app-stage::before {
+  content: '';
+  position: absolute;
+  inset: -6% 6% 30% 6%;
+  background: radial-gradient(50% 50% at 50% 30%, rgba(8,201,115,.28), transparent 72%);
+  filter: blur(48px);
+  z-index: -1;
+  pointer-events: none;
 }
 /* A interface roda em janela nativa (pywebview), não em navegador: a moldura é
    só um enquadramento, sem barra de endereço, para não sugerir o que não é. */
 .app-frame {
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  position: relative;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--surf2);
-  box-shadow: 0 32px 80px rgba(0,0,0,.7);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-frame);
 }
-.app-frame img { display: block; width: 100%; height: auto; }
+.app-frame::after {
+  /* Reflexo fino na borda superior */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+.app-frame picture, .app-frame img { display: block; width: 100%; height: auto; }
 
 /* ── Demonstração: prévia ao vivo sobre o print (só desktop) ── */
-.app-frame { position: relative; }
 /* A demo roda num viewport de 1280px com a proporção do print e é reduzida por
    JS para a largura da moldura, sem mudar a altura da página ao carregar.
    Enquanto carrega, o print fica visível e o iframe não recebe cliques. */
@@ -841,55 +594,67 @@ body {
 }
 .app-frame.live iframe { opacity: 1; pointer-events: auto; }
 .app-frame.live .demo-open { display: none; }
+.demo-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 32px;
+  text-decoration: none;
+  background: linear-gradient(to top, rgba(7,8,10,.7), rgba(7,8,10,0) 40%);
+  transition: background var(--t);
+}
+.demo-open:hover { background: linear-gradient(to top, rgba(7,8,10,.82), rgba(7,8,10,.12) 60%); }
+.demo-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 12px 32px rgba(0,0,0,.5);
+  transition: transform var(--t-fast), background var(--t-fast);
+}
+.demo-open:hover .demo-open-btn { background: var(--accent-hover); transform: translateY(-2px); }
+.demo-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
 .demo-actions {
   display: flex;
   justify-content: center;
-  margin-top: 18px;
+  margin-top: 28px;
 }
 .demo-full {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  height: 40px;
+  padding: 0 16px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
-  border: 1px solid rgba(79,142,247,.4);
-  border-radius: 8px;
-  padding: 9px 16px;
-  transition: background .15s, border-color .15s;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast), border-color var(--t-fast);
 }
-.demo-full:hover { background: rgba(79,142,247,.1); border-color: var(--accent); }
-.demo-open {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 28px;
-  text-decoration: none;
-  background: linear-gradient(to top, rgba(13,17,23,.6), rgba(13,17,23,0) 38%);
-  transition: background .2s;
+.demo-full:hover { background: var(--accent-soft); border-color: var(--accent); }
+.screenshot-caption {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+  margin: 18px auto 0;
+  max-width: 600px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
-.demo-open:hover { background: linear-gradient(to top, rgba(13,17,23,.75), rgba(13,17,23,.1) 60%); }
-.demo-open-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 22px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  box-shadow: 0 10px 30px rgba(0,0,0,.45);
-  transition: transform .15s, background .15s;
-}
-.demo-open:hover .demo-open-btn { background: var(--accent-h); transform: translateY(-2px); }
-.demo-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
 @media (max-width: 768px) {
   .demo-open { padding-bottom: 14px; }
-  .demo-open-btn { font-size: 13px; padding: 9px 14px; }
+  .demo-open-btn { font-size: 13px; height: 38px; padding: 0 14px; }
 }
 /* A demonstração é a interface real, feita para desktop (largura mínima de
    1100px): numa tela estreita ela abre distorcida. Abaixo de 900px (mesmo
@@ -903,22 +668,496 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin: 16px auto 0;
+    margin: 18px auto 0;
     max-width: 560px;
-    padding: 10px 14px;
+    padding: 11px 14px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--r-sm);
     background: var(--surface);
-    font-size: 13px;
-    color: var(--body);
+    font-size: var(--fs-xs);
+    color: var(--text-2);
     line-height: 1.5;
     text-align: center;
   }
 }
-</style>
 
-<!-- SMPTE color bars -->
-<div class="smpte">
+/* ── Cards (base comum: Por que, Funcionalidades, Como usar) ── */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.012)), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color var(--t), transform var(--t) var(--ease);
+}
+.card::before {
+  /* Brilho que acompanha o cursor (posição definida por JS em --mx/--my) */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(8,201,115,.10), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--t);
+  pointer-events: none;
+  z-index: -1;
+}
+.card:hover { border-color: var(--border-hover); }
+.card:hover::before { opacity: 1; }
+.card h3 {
+  color: var(--text);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -.012em;
+  line-height: 1.35;
+}
+.card p { font-size: 15px; line-height: 1.65; color: var(--text-2); }
+
+.card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(8,201,115,.22);
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+/* ── Por que o PlayLine? ── */
+.why-grid {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+/* Teclas de controle: ícone e nome, sem prometer atalho de teclado
+   (a interface do PlayLine é operada por botões). */
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px 0 9px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text);
+  background: linear-gradient(180deg, #1c1e23, #141519);
+  border: 1px solid var(--border-strong);
+  border-bottom-color: rgba(0,0,0,.6);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 rgba(0,0,0,.45);
+}
+.key svg { color: var(--accent); flex-shrink: 0; }
+
+/* ── O que o PlayLine faz: grid bento ── */
+.bento {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.bento > .card { grid-column: span 2; }
+.bento > .f-lib     { grid-column: 1 / 3; grid-row: 1; }
+.bento > .f-roteiro { grid-column: 3 / 7; grid-row: 1 / 3; }
+.bento > .f-live    { grid-column: 1 / 3; grid-row: 2; }
+.card-media {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  margin: 18px -28px -28px;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+.card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  transition: transform .6s var(--ease);
+}
+.f-roteiro:hover .card-media img { transform: scale(1.015); }
+
+/* ── Como usar ── */
+.steps {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.step-num {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(8,201,115,.22);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  margin-bottom: 6px;
+}
+
+/* ── Download ── */
+#download { position: relative; isolation: isolate; }
+#download::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(760px, 100%);
+  height: 520px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(8,201,115,.14), transparent 70%);
+  filter: blur(20px);
+  z-index: -1;
+  pointer-events: none;
+}
+.dl-card {
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)), var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: 0 40px 100px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.dl-title {
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+  line-height: 1.1;
+}
+.dl-sub { font-size: var(--fs-sm); color: var(--text-3); margin-top: -4px; }
+.dl-card > p:not(.dl-sub) { font-size: 15px; line-height: 1.65; color: var(--text-2); }
+.dl-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+.dl-hash {
+  word-break: break-all;
+  padding: 10px 12px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+.dl-card .btn { width: 100%; margin-top: 6px; }
+.dl-help {
+  max-width: 520px;
+  margin: 24px auto 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  line-height: 1.65;
+}
+.dl-help strong { display: block; margin-bottom: 6px; font-size: var(--fs-sm); }
+.dl-help p + p { margin-top: 8px; }
+.dl-help a, .faq-answer a, .support-text a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+  transition: border-color var(--t-fast);
+}
+.dl-help a:hover, .faq-answer a:hover, .support-text a:hover { border-bottom-color: var(--accent); }
+
+/* ── Perguntas frequentes ── */
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color var(--t);
+}
+.faq-item:hover { border-color: var(--border-strong); }
+.faq-item[open] { border-color: var(--border-hover); background: linear-gradient(180deg, rgba(255,255,255,.025), transparent), var(--surface); }
+.faq-item summary {
+  padding: 18px 22px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: var(--r);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-right: 1.5px solid var(--text-3);
+  border-bottom: 1.5px solid var(--text-3);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform var(--t) var(--ease), border-color var(--t-fast);
+}
+.faq-item[open] summary::after { transform: translateY(2px) rotate(-135deg); border-color: var(--accent); }
+.faq-item summary:focus-visible { outline-offset: -2px; }
+.faq-answer {
+  padding: 0 22px 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+/* ── Suporte ── */
+.support-text {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-2);
+  max-width: 500px;
+  margin: -28px auto 28px;
+  text-wrap: pretty;
+}
+.support-mail { display: flex; justify-content: center; }
+.support-mail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  transition: background var(--t-fast), border-color var(--t-fast);
+  overflow-wrap: anywhere;
+}
+.support-mail a:hover { background: var(--accent-soft); border-color: var(--accent-line); }
+.support-mail svg { color: var(--accent); flex-shrink: 0; }
+
+/* ── Lema ── */
+.tagline {
+  text-align: center;
+  padding: clamp(72px, 10vw, 128px) var(--gutter);
+  border-top: 1px solid var(--border);
+}
+.tagline-bars {
+  display: flex;
+  width: 112px;
+  height: 3px;
+  margin: 0 auto 28px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tagline-bars span { flex: 1; }
+.tagline p {
+  color: var(--text);
+  font-size: clamp(26px, 3.8vw, 42px);
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* ── Rodapé ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px var(--gutter) 40px;
+  text-align: center;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+.footer-links { display: flex; gap: 8px 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.footer-links a { color: var(--text-2); text-decoration: none; transition: color var(--t-fast); }
+.footer-links a:hover { color: var(--text); }
+
+/* ── Modal: dados antes do download ── */
+.lead-modal-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(3,4,6,.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lead-modal-backdrop.open { display: flex; }
+.lead-modal {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 40px 100px rgba(0,0,0,.7);
+  padding: 28px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.lead-modal h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+.lead-modal .lead-sub {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+.lead-field { margin-bottom: 14px; }
+.lead-field label,
+.lead-field .lead-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.lead-field input[type=text],
+.lead-field input[type=email] {
+  width: 100%;
+  height: 42px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 0 12px;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.lead-field input::placeholder { color: #6f757e; }
+.lead-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.lead-field.lead-hidden { display: none; }
+.lead-radio-group { display: flex; flex-direction: column; gap: 8px; }
+.lead-radio-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: var(--fs-sm); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+  padding: 10px 12px; cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.lead-radio-row:hover { border-color: var(--border-hover); }
+.lead-radio-row.checked { border-color: var(--accent-line); background: var(--accent-soft); }
+.lead-radio-row input { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
+.lead-check {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: var(--fs-xs); color: var(--text-2); line-height: 1.5;
+  margin-bottom: 16px; cursor: pointer;
+}
+.lead-check input { margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
+.lead-privacy {
+  font-size: 12px; color: var(--text-3); line-height: 1.5;
+  margin: 0 0 18px;
+}
+.lead-privacy a { color: var(--accent); text-decoration: none; }
+.lead-error {
+  font-size: var(--fs-xs); color: var(--danger);
+  margin: -8px 0 14px; display: none;
+}
+.lead-error.show { display: block; }
+.lead-actions { display: flex; gap: 10px; align-items: center; }
+.lead-close {
+  background: none; border: none; color: var(--text-2);
+  font-size: var(--fs-sm); cursor: pointer; padding: 0 14px; height: 46px;
+  border-radius: 10px;
+  font-family: inherit;
+}
+.lead-close:hover { color: var(--text); background: rgba(255,255,255,.05); }
+.lead-modal .lead-actions .btn { flex: 1; }
+.lead-modal .lead-actions .btn[disabled] { opacity: .6; cursor: default; }
+
+/* ── Revelação ao rolar ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.fade-up.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { opacity: 1; transform: none; transition: none; }
+  .card, .card::before, .card-media img, .btn, .faq-item summary::after { transition: none; }
+  .f-roteiro:hover .card-media img { transform: none; }
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid > .card:last-child { grid-column: 1 / -1; }
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .bento > .card,
+  .bento > .f-lib,
+  .bento > .f-live { grid-column: span 1; grid-row: auto; }
+  .bento > .f-roteiro { grid-column: 1 / -1; grid-row: auto; }
+  .f-roteiro .card-media { min-height: 300px; }
+}
+
+/* ── Celular ── */
+@media (max-width: 640px) {
+  .section-title { margin-bottom: 32px; }
+  .hero-logo { margin-bottom: 28px; }
+  .hero-sub { margin-bottom: 32px; }
+  /* No celular os botões ocupam a largura toda, em vez de ficarem espremidos lado a lado */
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .about-text p { font-size: 16px; }
+  .card { padding: 22px; }
+  .card-media { margin: 16px -22px -22px; }
+  .f-roteiro .card-media { min-height: 220px; }
+  .why-grid, .bento, .steps { grid-template-columns: 1fr; }
+  .why-grid > .card:last-child, .bento > .f-roteiro { grid-column: auto; }
+  .dl-card { padding: 24px; }
+  .dl-title { font-size: 26px; }
+  .faq-item summary { padding: 16px 18px; font-size: 15px; }
+  .faq-answer { padding: 0 18px 18px; font-size: 15px; }
+  .lead-modal { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- Barras de cor SMPTE -->
+<div class="smpte" aria-hidden="true">
   <span style="background:#c0c0c0"></span>
   <span style="background:#c0c000"></span>
   <span style="background:#00c0c0"></span>
@@ -928,41 +1167,50 @@ body {
   <span style="background:#0000c0"></span>
 </div>
 
-<!-- Nav -->
-<nav>
-  <a class="nav-logo" href="#"><img src="LogoPlayLineD.png" alt="PlayLine" style="height:44px;object-fit:contain;vertical-align:middle;width:auto;display:inline-block"></a>
-  <div class="nav-links">
-    <a href="#funcionalidades">Funcionalidades</a>
-    <a class="demo-link" href="demo/">Demonstração</a>
-    <a href="#como-usar">Como usar</a>
-    <a href="#download">Download</a>
-    <a href="https://github.com/henrique-noronha/PlayLine" target="_blank">GitHub</a>
-    <a href="#suporte">Suporte</a>
-  </div>
-  <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<!-- Navegação -->
+<header class="site-nav">
+  <nav class="nav-pill" aria-label="Principal">
+    <a class="nav-logo" href="#"><img src="logo-playline.png" alt="PlayLine" width="743" height="170"></a>
+    <div class="nav-links">
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a class="demo-link" href="demo/">Demonstração</a>
+      <a href="#como-usar">Como usar</a>
+      <a href="https://github.com/henrique-noronha/PlayLine" target="_blank" rel="noopener">GitHub</a>
+      <a href="#suporte">Suporte</a>
+    </div>
+    <div class="nav-end">
+      <a class="nav-cta" href="#download">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download
+      </a>
+      <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
 
 <div class="nav-mobile" id="nav-mobile">
   <a href="#funcionalidades">Funcionalidades</a>
   <a class="demo-link" href="demo/">Demonstração</a>
   <a href="#como-usar">Como usar</a>
   <a href="#download">Download</a>
-  <a href="https://github.com/henrique-noronha/PlayLine" target="_blank">GitHub ↗</a>
+  <a href="https://github.com/henrique-noronha/PlayLine" target="_blank" rel="noopener">GitHub ↗</a>
   <a href="#suporte">Suporte</a>
 </div>
+
+<main id="conteudo">
 
 <!-- Hero -->
 <div class="hero-wrap">
 <section class="hero">
-  <img src="LogoPlayLineD.png" alt="PlayLine" style="max-width:420px;height:auto;margin-bottom:28px;display:block;margin-left:auto;margin-right:auto">
-  <a class="hero-badge" href="#download"><span class="dot"></span> Versão 1.2.3 disponível</a>
-  <h1 style="font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif"> Software de playout televisivo gratuito.</h1>
+  <img class="hero-logo" src="logo-playline.png" alt="PlayLine" width="743" height="170">
+  <a class="hero-badge" href="#download"><span class="dot" aria-hidden="true"></span> Versão 1.2.3 disponível</a>
+  <h1>Software de playout televisivo gratuito.</h1>
   <p class="hero-sub">Um sistema projetado para emissoras que precisam de transmissão contínua sem depender de licenças comerciais ou de equipe técnica especializada.</p>
   <div class="hero-actions">
     <a class="btn btn-primary btn-lg" href="#download">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Baixar grátis
     </a>
     <a class="btn btn-outline btn-lg demo-link" href="demo/">
@@ -970,14 +1218,15 @@ body {
       Experimentar a interface
     </a>
   </div>
-  <p class="hero-meta">Windows 10 ou 11 · Licença GPLv3 </p>
+  <p class="hero-meta">Windows 10 ou 11 · Licença GPLv3</p>
 </section>
 
 <!-- O que é -->
-<section class="section" id="o-que-e" style="max-width:900px;margin:0 auto">
-  <h2 class="section-title">O que é o PlayLine</h2>
-  <div class="about-text">
-    <p>O PlayLine é um <strong>sistema de automação de playout televisivo</strong> que
+<section class="section about" id="o-que-e">
+  <div class="reveal">
+    <h2 class="section-title">O que é o PlayLine</h2>
+    <div class="about-text">
+      <p>O PlayLine é um <strong>sistema de automação de playout televisivo</strong> que
 organiza, reproduz e gerencia a <strong>programação da sua emissora</strong> de
 forma <strong>contínua e automatizada</strong>. Ele foi desenvolvido para
 emissoras que não podem arcar com <strong>soluções comerciais de alto
@@ -987,22 +1236,27 @@ dessas emissoras, o PlayLine contribui para que a <strong>televisão
 aberta</strong> continue cumprindo seu papel como principal meio de
 acesso à informação para milhões de pessoas.</p>
 
-    <p class="about-credit">Já em <strong>operação diária</strong> numa emissora legislativa, colocando a programação no ar de forma contínua.</p>
+      <p class="about-credit">Já em <strong>operação diária</strong> numa emissora legislativa, colocando a programação no ar de forma contínua.</p>
+    </div>
   </div>
 </section>
-
 </div>
 
-<!-- Screenshot -->
+<!-- Interface / demonstração -->
 <div class="screenshot-wrap">
-  <div class="app-frame" id="demo-frame">
-    <img src="InterfacePlayLine.png" alt="Interface do PlayLine: painel de controle, roteiro de programação e biblioteca de vídeos" />
-    <a class="demo-open" href="demo/" aria-label="Abrir a demonstração interativa do PlayLine">
-      <span class="demo-open-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
-        Abrir a demonstração interativa
-      </span>
-    </a>
+  <div class="app-stage reveal">
+    <div class="app-frame" id="demo-frame">
+      <picture>
+        <source srcset="InterfacePlayLine.webp" type="image/webp">
+        <img src="InterfacePlayLine.png" alt="Interface do PlayLine: painel de controle, roteiro de programação e biblioteca de vídeos" width="1914" height="997" fetchpriority="high">
+      </picture>
+      <a class="demo-open" href="demo/" aria-label="Abrir a demonstração interativa do PlayLine">
+        <span class="demo-open-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+          Abrir a demonstração interativa
+        </span>
+      </a>
+    </div>
   </div>
   <div class="demo-actions">
     <a class="demo-full" href="demo/">
@@ -1019,20 +1273,34 @@ acesso à informação para milhões de pessoas.</p>
 
 <!-- Por que -->
 <section class="section" id="por-que">
-  <h2 class="section-title">Por que o PlayLine?</h2>
-  <div class="features">
+  <h2 class="section-title reveal">Por que o PlayLine?</h2>
+  <div class="why-grid reveal">
 
-        <div class="feature">
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
       <h3>Gratuito e de código aberto</h3>
       <p>Sem licenciamento, sem mensalidade, sem custos ocultos. O código é aberto sob licença GPLv3 e pode ser auditado por qualquer pessoa.</p>
     </div>
 
-    <div class="feature">
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </div>
       <h3>Feito para quem opera, não para quem programa</h3>
       <p>A interface foi projetada para jornalistas, servidores públicos e voluntários. Play, Pause, Próximo e o roteiro visível na tela. Sem terminal, sem configuração avançada.</p>
+      <div class="keys" aria-hidden="true">
+        <span class="key"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>Play</span>
+        <span class="key"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>Pause</span>
+        <span class="key"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="4,4 16,12 4,20"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg>Próximo</span>
+      </div>
     </div>
 
-    <div class="feature">
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
       <h3>A transmissão não para se a interface travar</h3>
       <p>O motor de vídeo e a interface rodam em processos separados. Se a interface fechar por acidente, o vídeo continua no ar. Ao reabrir, a interface reconecta automaticamente e retoma o controle. Se faltar energia, o PlayLine pode iniciar junto com o Windows e retomar a programação do ponto em que parou.</p>
     </div>
@@ -1042,76 +1310,79 @@ acesso à informação para milhões de pessoas.</p>
 
 <!-- Funcionalidades -->
 <section class="section" id="funcionalidades">
-  <h2 class="section-title">O que o PlayLine faz</h2>
-  <div class="features" style="grid-template-columns:repeat(3,1fr);max-width:1100px">
+  <h2 class="section-title reveal">O que o PlayLine faz</h2>
+  <div class="bento reveal">
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+    <div class="card f-lib">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
       </div>
       <h3>Biblioteca de Vídeos</h3>
       <p>Geração automática de miniaturas. Busca por nome em tempo real. Suporta MP4, MKV, MXF, MTS e mais. Organização por subpastas, na pasta padrão ou em qualquer outra do computador, inclusive HD externo.</p>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <div class="card f-roteiro">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       </div>
       <h3>Roteiro de Programação</h3>
       <p>Monte a grade arrastando vídeos da biblioteca. Reordene, remova, recorte o trecho de cada clipe e veja o horário previsto de cada item. Salve roteiros prontos para reutilizar e ative o modo repetir para grades em loop.</p>
+      <div class="card-media">
+        <img src="roteiro-card.webp" alt="Roteiro de programação do PlayLine, com o clipe no ar destacado e o horário de entrada de cada item" width="1088" height="647" loading="lazy" decoding="async">
+      </div>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    <div class="card f-live">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
       </div>
       <h3>YouTube e Entrada ao Vivo</h3>
       <p>Insira vídeos ou lives do YouTube e dispositivos de captura (webcam, placa, câmera HDMI) como itens do roteiro, com preview antes de entrar no ar e reconexão automática se o sinal cair.</p>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
       </div>
       <h3>Transições CUT e FTB</h3>
       <p>Troca de clipe sem tela preta, por corte seco (CUT) ou fade to black (FTB), com duração ajustável. Escolha o padrão para toda a grade e a exceção para clipes específicos.</p>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
       </div>
       <h3>Sobreposição de Logos</h3>
       <p>Até 2 logotipos simultâneos em qualquer canto da tela. Cada clipe do roteiro pode ter sua própria configuração de overlay, por exemplo: ative a logo apenas em um clipe e ela some automaticamente ao fim do clipe, sem intervenção manual.</p>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <h3>Hora e Temperatura</h3>
       <p>Bloco de hora, temperatura e cidade sobrepostos ao vídeo. Monte sua própria lista com qualquer cidade do país, até 30, buscando pelo nome. Ou informe a temperatura manualmente.</p>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       </div>
       <h3>Preview em Tempo Real</h3>
       <p>Monitore o que está sendo exibido diretamente na interface, sem sair da tela de controle.</p>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
       </div>
       <h3>Acesso Remoto</h3>
       <p>Opere de qualquer máquina da rede via navegador ou pelo PlayLine-Client, sem instalar o servidor. Envie vídeos de outro computador com o PlayIngest. Acesso protegido por usuário e senha, que você troca na própria interface.</p>
     </div>
 
-    <div class="feature">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       </div>
       <h3>Histórico e Estatísticas</h3>
       <p>Cada exibição fica registrada com data, hora e duração. Consulte o registro por dia e o ranking dos clipes mais exibidos, com o total de horas transmitidas.</p>
@@ -1120,67 +1391,62 @@ acesso à informação para milhões de pessoas.</p>
   </div>
 </section>
 
-<!-- Steps -->
-<h2 class="section-title" id="como-usar" style="padding:60px 40px 36px">Como usar</h2>
-<div style="padding:0 40px 80px">
-  <div class="steps">
-    <div class="step">
+<!-- Como usar -->
+<section class="section" aria-labelledby="como-usar">
+  <h2 class="section-title reveal" id="como-usar">Como usar</h2>
+  <div class="steps reveal">
+    <div class="card step">
       <span class="step-num">Passo 01</span>
       <h3>Extraia e organize</h3>
       <p>Extraia o arquivo <code>PlayLine.v1.2.3.zip</code> e copie seus vídeos para a pasta <code>Biblioteca</code>, ou escolha outra pasta no assistente de configuração inicial (e, a qualquer momento, em <code>Configurações &gt; Biblioteca</code>). Se necessário, crie subpastas para organizar o conteúdo, por exemplo: <code>Comerciais</code>, <code>Programas</code>, <code>Vinhetas</code>. As pastas criadas aparecerão automaticamente como categorias na interface.</p>
     </div>
-    <div class="step">
+    <div class="card step">
       <span class="step-num">Passo 02</span>
       <h3>Execute e configure</h3>
       <p>Abra <code>PlayLine.exe</code>. Na primeira execução, um assistente pede o idioma da interface (português, inglês ou espanhol), o usuário e a senha de acesso e a pasta da biblioteca. Ao concluir, o Painel de Controle abre automaticamente. Recomendamos definir um usuário e uma senha próprios: o par padrão (<code>playline</code> / <code>playline</code>) é público. Tudo pode ser alterado depois em <code>Configurações</code>.</p>
     </div>
-    <div class="step">
+    <div class="card step">
       <span class="step-num">Passo 03</span>
       <h3>Monte o roteiro e transmita</h3>
       <p>Arraste vídeos da biblioteca para o roteiro, configure logos, hora/temperatura e a transição entre clipes (CUT ou FTB), e inicie a programação. O sinal de saída é enviado via HDMI para um segundo monitor, switch ou mesa de corte. O PlayLine detecta automaticamente as dimensões do dispositivo conectado, seja qual for a resolução ou o canal.</p>
     </div>
-    <div class="step">
+    <div class="card step">
       <span class="step-num">Passo 04 - Opcional</span>
       <h3>Controle de outra máquina</h3>
       <p>Para operar a interface a partir de outro computador na mesma rede, copie o arquivo <code>PlayLine-Client.exe</code>, que vem junto no <code>.zip</code>, para a outra máquina e execute-o. Informe o IP do computador servidor e clique em conectar. Alternativamente, acesse pelo navegador em qualquer dispositivo digitando <code>http://&lt;IP&gt;:18000</code>. Para enviar vídeos à biblioteca a partir de outra máquina, use o <code>PlayIngest.exe</code> com o mesmo IP e o mesmo login. Fora da rede da emissora, conecte-se por VPN em vez de expor o servidor à Internet.</p>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Download -->
 <section class="section" id="download">
 
-  <div style="max-width:420px;margin:0 auto">
-
-    <div class="dl-card">
-      <h2 class="dl-title">PlayLine v1.2.3</h2>
-      <p class="dl-sub">Windows 10 ou superior</p>
-      <p>Instalação completa para a máquina de transmissão. Inclui servidor, daemon MPV, interface, PlayLine-Client e PlayIngest.</p>
-      <span class="dl-meta">PlayLine.v1.2.3.zip · Windows x64</span>
-      <span class="dl-meta" style="word-break:break-all">SHA-256: 5c5987d394f45a78ca541ad5b92a3507835f21470bdd13401797f080b60abec1</span>
-      <!-- Botão, não link: sem href não há "abrir em nova guia", clique do meio
-           nem "copiar endereço do link" para pular o formulário. -->
-      <button type="button" class="btn btn-primary" id="btn-download-zip" data-href="https://github.com/henrique-noronha/PlayLine/releases/download/v1.2.3/PlayLine.v1.2.3.zip">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Baixar .zip
-      </button>
-    </div>
-
+  <div class="dl-card reveal">
+    <h2 class="dl-title">PlayLine v1.2.3</h2>
+    <p class="dl-sub">Windows 10 ou superior</p>
+    <p>Instalação completa para a máquina de transmissão. Inclui servidor, daemon MPV, interface, PlayLine-Client e PlayIngest.</p>
+    <span class="dl-meta">PlayLine.v1.2.3.zip · Windows x64</span>
+    <span class="dl-meta dl-hash">SHA-256: 5c5987d394f45a78ca541ad5b92a3507835f21470bdd13401797f080b60abec1</span>
+    <!-- Botão, não link: sem href não há "abrir em nova guia", clique do meio
+         nem "copiar endereço do link" para pular o formulário. -->
+    <button type="button" class="btn btn-primary" id="btn-download-zip" data-href="https://github.com/henrique-noronha/PlayLine/releases/download/v1.2.3/PlayLine.v1.2.3.zip">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Baixar .zip
+    </button>
   </div>
 
-  <div style="max-width:480px;margin:24px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 20px;font-size:12px;color:var(--muted);line-height:1.6">
-    <strong style="color:var(--text);display:block;margin-bottom:6px">Em caso de erro ao abrir</strong>
-    <p style="margin-bottom:8px">Se aparecer uma mensagem de erro como <code style="background:var(--surf2);padding:1px 5px;border-radius:3px;font-size:11px">VCRUNTIME140.dll não encontrado</code> ou <code style="background:var(--surf2);padding:1px 5px;border-radius:3px;font-size:11px">MSVCP140.dll não encontrado</code>, instale o <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" style="color:var(--accent);text-decoration:none">Visual C++ Redistributable</a>.</p>
-    <p>Se a janela do PlayLine não abrir ou travar na inicialização, instale o <a href="https://developer.microsoft.com/microsoft-edge/webview2/" style="color:var(--accent);text-decoration:none">WebView2 Runtime</a>. Ambos são gratuitos e fornecidos pela Microsoft.</p>
+  <div class="dl-help">
+    <strong>Em caso de erro ao abrir</strong>
+    <p>Se aparecer uma mensagem de erro como <code>VCRUNTIME140.dll não encontrado</code> ou <code>MSVCP140.dll não encontrado</code>, instale o <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Visual C++ Redistributable</a>.</p>
+    <p>Se a janela do PlayLine não abrir ou travar na inicialização, instale o <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>. Ambos são gratuitos e fornecidos pela Microsoft.</p>
   </div>
 </section>
 
-<!-- Suporte -->
 <!-- Perguntas frequentes -->
 <section class="section" id="perguntas">
-  <h2 class="section-title">Perguntas frequentes</h2>
+  <h2 class="section-title reveal">Perguntas frequentes</h2>
 
-  <div class="faq-list">
+  <div class="faq-list reveal">
 
     <details class="faq-item">
       <summary>O PlayLine é realmente gratuito?</summary>
@@ -1241,26 +1507,41 @@ acesso à informação para milhões de pessoas.</p>
   </div>
 </section>
 
-<section class="section" id="suporte" style="padding:60px 40px">
-  <h2 class="section-title">Precisa de ajuda?</h2>
-  <p style="text-align:center;color:var(--muted);font-size:15px;max-width:480px;margin:12px auto 32px;line-height:1.6">Não achou a resposta nas <a href="#perguntas" style="color:var(--accent);text-decoration:none">perguntas frequentes</a>? Encontrou um erro ou quer sugerir uma melhoria? Entre em contato, responderemos o mais breve possível.</p>
-  <div style="text-align:center">
-    <a href="mailto:playline.suporte@gmail.com" style="color:var(--accent);font-size:15px;text-decoration:none">playline.suporte@gmail.com</a>
+<!-- Suporte -->
+<section class="section" id="suporte">
+  <h2 class="section-title reveal">Precisa de ajuda?</h2>
+  <p class="support-text">Não achou a resposta nas <a href="#perguntas">perguntas frequentes</a>? Encontrou um erro ou quer sugerir uma melhoria? Entre em contato, responderemos o mais breve possível.</p>
+  <div class="support-mail">
+    <a href="mailto:playline.suporte@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      playline.suporte@gmail.com
+    </a>
   </div>
 </section>
 
-<!-- Tagline -->
-<div style="text-align:center;padding:60px 40px;border-top:1px solid var(--border)">
-  <p style="font-size:13px;color:var(--muted);font-style:italic">"O sinal precisa continuar no ar."</p>
+<!-- Lema -->
+<div class="tagline">
+  <div class="tagline-bars" aria-hidden="true">
+    <span style="background:#c0c0c0"></span>
+    <span style="background:#c0c000"></span>
+    <span style="background:#00c0c0"></span>
+    <span style="background:#00c000"></span>
+    <span style="background:#c000c0"></span>
+    <span style="background:#c00000"></span>
+    <span style="background:#0000c0"></span>
+  </div>
+  <p>"O sinal precisa continuar no ar."</p>
 </div>
 
-<!-- Footer -->
+</main>
+
+<!-- Rodapé -->
 <footer>
   <div class="footer-links">
-    <a href="https://github.com/henrique-noronha/PlayLine" target="_blank">GitHub</a>
-    <a href="https://github.com/henrique-noronha/PlayLine/blob/main/LICENSE" target="_blank">Licença GPLv3</a>
+    <a href="https://github.com/henrique-noronha/PlayLine" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/henrique-noronha/PlayLine/blob/main/LICENSE" target="_blank" rel="noopener">Licença GPLv3</a>
   </div>
-  <p>PlayLine · Desenvolvido por <strong style="color:var(--text)">Henrique Noronha Fernandes</strong> · Licenciado sob GPLv3</p>
+  <p>PlayLine · Desenvolvido por <strong>Henrique Noronha Fernandes</strong> · Licenciado sob GPLv3</p>
 </footer>
 
 <!-- Modal: dados antes do download -->
@@ -1464,13 +1745,27 @@ acesso à informação para milhões de pessoas.</p>
     });
   }
 
-  var els = document.querySelectorAll('.section, .screenshot-wrap, .features, .steps, .dl-card, .hero');
-  var io = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  // Revelação suave ao rolar. O hero fica de fora para não atrasar a primeira pintura.
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(function(el) { el.classList.add('fade-up'); io.observe(el); });
+  }
+
+  // Brilho que segue o cursor nos cards (só com mouse; em toque não há hover)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach(function(card) {
+      card.addEventListener('pointermove', function(e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
     });
-  }, { threshold: 0.08 });
-  els.forEach(function(el) { el.classList.add('fade-up'); io.observe(el); });
+  }
 
   // Demonstração operável no lugar do print. Só em tela larga e sem economia
   // de dados: o iframe é criado por JS para não carregar no celular, onde o
@@ -1506,22 +1801,26 @@ acesso à informação para milhões de pessoas.</p>
   var hamburger = document.getElementById('nav-hamburger');
   var navMobile = document.getElementById('nav-mobile');
   if (hamburger && navMobile) {
+    function setMenu(open) {
+      hamburger.classList.toggle('open', open);
+      navMobile.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hamburger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
     hamburger.addEventListener('click', function() {
-      hamburger.classList.toggle('open');
-      navMobile.classList.toggle('open');
+      setMenu(!navMobile.classList.contains('open'));
     });
     navMobile.querySelectorAll('a').forEach(function(a) {
-      a.addEventListener('click', function() {
-        hamburger.classList.remove('open');
-        navMobile.classList.remove('open');
-      });
+      a.addEventListener('click', function() { setMenu(false); });
     });
     document.addEventListener('click', function(e) {
-      if (!hamburger.contains(e.target) && !navMobile.contains(e.target)) {
-        hamburger.classList.remove('open');
-        navMobile.classList.remove('open');
-      }
+      if (!hamburger.contains(e.target) && !navMobile.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && navMobile.classList.contains('open')) { setMenu(false); hamburger.focus(); }
     });
   }
 })();
 </script>
+</body>
+</html>
