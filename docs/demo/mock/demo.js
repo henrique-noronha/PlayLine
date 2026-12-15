@@ -16,17 +16,29 @@
 
   const CATALOG = window.PLAYLINE_DEMO_CATALOG || { clips: [], logos: [] };
   const BASE = "C:\\PlayLine\\Biblioteca";
-  // Aberto do disco (file://) as pastas não resolvem para index.html sozinhas
-  const FILE = location.protocol === "file:";
-  const DEMO_URLS = FILE
-    ? { site: "../index.html", download: "../index.html#download" }
-    : { site: "../", download: "../#download" };
+  const PARAMS = new URLSearchParams(location.search);
   // ?embed: prévia ao vivo dentro da página inicial do site (sem selo, links nem boas-vindas)
-  const EMBED = new URLSearchParams(location.search).has("embed");
+  const EMBED = PARAMS.has("embed");
 
-  // Idioma: sem escolha salva no navegador, segue o do visitante (o site é em português)
+  // Idioma: ?lang= vem dos links do site (/ em português, /en/ em inglês) e vale
+  // como escolha do visitante, gravada como se ele tivesse trocado na interface.
+  // Sem o parâmetro, vale a escolha salva no navegador ou o idioma do visitante.
+  const QS_LANG = PARAMS.get("lang");
   const navLang = (navigator.language || "pt").toLowerCase();
-  window.PLAYLINE_SERVER_LANG = navLang.startsWith("es") ? "es" : navLang.startsWith("en") ? "en" : "pt";
+  if (["pt", "en", "es"].includes(QS_LANG)) {
+    window.PLAYLINE_SERVER_LANG = QS_LANG;
+    try { localStorage.setItem("playline_lang", QS_LANG); } catch (_) {}
+  } else {
+    window.PLAYLINE_SERVER_LANG = navLang.startsWith("es") ? "es" : navLang.startsWith("en") ? "en" : "pt";
+  }
+
+  // "Voltar ao site" leva à versão do site no idioma em que a demo foi aberta.
+  // Aberto do disco (file://) as pastas não resolvem para index.html sozinhas.
+  const FILE = location.protocol === "file:";
+  const SITE = (QS_LANG || window.PLAYLINE_SERVER_LANG) === "en" ? "../en/" : "../";
+  const DEMO_URLS = FILE
+    ? { site: SITE + "index.html", download: SITE + "index.html#download" }
+    : { site: SITE, download: SITE + "#download" };
 
   const TEXT = {
     pt: {
